@@ -1,0 +1,15 @@
+{% assign ci = Model.ContentItem %}{% assign e = ci.Content.Evento %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+<article class="pn-artigo">
+    <a class="pn-voltar" href="{{ '~/agenda' | href }}">&larr; Voltar para a Agenda</a><br>
+    <span class="pn-tag">Agenda</span>
+    <h1>{{ ci.DisplayText }}</h1>
+    <div class="pn-ficha">
+        <div><small>Início</small>{{ e.Inicio.Value | local | date: "%d/%m/%Y %H:%M" }}</div>
+        <div><small>Fim</small>{% if e.Fim.Value %}{{ e.Fim.Value | local | date: "%d/%m/%Y %H:%M" }}{% else %}&mdash;{% endif %}</div>
+        <div><small>Local</small>{{ e.Local.Text }}</div>
+    </div>
+    {% if e.Imagem.Paths.size > 0 %}<figure><img src="{{ e.Imagem.Paths[0] | asset_url | resize_url: width: 1024 }}" alt="{{ ci.DisplayText }}"></figure>{% endif %}
+    <div class="pn-corpo">{{ ci.Content.HtmlBodyPart.Html | raw }}</div>
+    {% if e.Link.Url %}<p><a class="pn-btn-preto d-inline-block text-center" style="max-width:260px" href="{{ e.Link.Url }}" target="_blank" rel="noopener">{{ e.Link.Text | default: "Inscrições" }}</a></p>{% endif %}
+</article>

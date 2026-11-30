@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% page_title Site.SiteName, position: "after", separator: " | " %}</title>
+    {% resources type: "Meta" %}
+    {% style name:"bootstrap", version:"5", at:"Head" %}
+    {% script name:"bootstrap", version:"5", at:"Foot" %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    {% shape "EstiloPortal" %}
+    {% resources type: "HeadLink" %}
+    {% resources type: "Stylesheet" %}
+    {% resources type: "HeadScript" %}
+    {% render_section "HeadMeta", required: false %}
+</head>
+<body class="pn">
+    <header class="pn-header">
+        <div class="container">
+            <div class="pn-header-main">
+                <button class="pn-menu-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#pnDrawer" aria-controls="pnDrawer"><span class="pn-burger"></span> Menu</button>
+                <a class="pn-logo" href="{{ '~/' | href }}"><span class="pn-logo-nome">{{ Site.SiteName }}</span><span class="pn-logo-sub">Tudo sobre o mercado do livro</span></a>
+                <div class="pn-header-acoes">
+                    <a class="pn-btn-outline d-none d-md-inline-block" href="{{ '~/newsletter' | href }}">Newsletter (Grátis)</a>
+                    {% if User.Identity.IsAuthenticated %}
+                    <a class="pn-icone" href="{{ '~/Admin' | href }}" title="Minha conta">&#128100;</a>
+                    {% else %}
+                    <a class="pn-icone" href="{{ '~/Login' | href }}" title="Entrar">&#128100;</a>
+                    {% endif %}
+                    <form class="pn-busca" action="{{ '~/search' | href }}" method="get" role="search">
+                        <input type="search" name="Terms" placeholder="Digite sua busca aqui..." aria-label="Buscar">
+                        <button type="submit" title="Buscar">&#128269;</button>
+                    </form>
+                </div>
+            </div>
+            <nav class="pn-nav" aria-label="Seções">
+                {% assign menu = Content["alias:main-menu"] %}
+                {% for mi in menu.Content.MenuItemsListPart.MenuItems %}
+                <a href="{{ mi.LinkMenuItemPart.Url | href }}"{% if forloop.last %} class="pn-nav-destaque"{% endif %}>{{ mi.LinkMenuItemPart.Name }}</a>
+                {% endfor %}
+            </nav>
+        </div>
+    </header>
+
+    <div class="offcanvas offcanvas-start pn-drawer" tabindex="-1" id="pnDrawer" aria-labelledby="pnDrawerTitulo">
+        <div class="offcanvas-header">
+            <strong id="pnDrawerTitulo">Seções</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+        </div>
+        <div class="offcanvas-body">
+            {% assign drawer = Content["alias:menu-editorias"] %}
+            <ul class="list-unstyled">
+            {% for mi in drawer.Content.MenuItemsListPart.MenuItems %}
+                <li><a href="{{ mi.LinkMenuItemPart.Url | href }}">{{ mi.LinkMenuItemPart.Name }}</a></li>
+            {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <div class="container pn-zona-topo">{% render_section "Topo", required: false %}</div>
+    <div class="container">{% render_section "Messages", required: false %}</div>
+
+    <main class="container pn-main">
+        {% render_section "Destaque", required: false %}
+        <div class="row g-4">
+            <div class="col-lg-8 pn-conteudo">
+                {% render_body %}
+            </div>
+            <aside class="col-lg-4 pn-sidebar">
+                {% render_section "Sidebar", required: false %}
+            </aside>
+        </div>
+        {% render_section "Final", required: false %}
+    </main>
+
+    <footer class="pn-footer">
+        <div class="container">
+            {% render_section "Footer", required: false %}
+            <div class="row pn-footer-links">
+                {% assign rodapes = "menu-institucional,menu-legal,menu-servicos" | split: "," %}
+                {% for alias in rodapes %}
+                {% assign handle = "alias:" | append: alias %}{% assign m = Content[handle] %}
+                <div class="col-6 col-md-3">
+                    <h3>{{ m.DisplayText }}</h3>
+                    <ul class="list-unstyled">
+                    {% for mi in m.Content.MenuItemsListPart.MenuItems %}
+                        <li><a href="{{ mi.LinkMenuItemPart.Url | href }}">{{ mi.LinkMenuItemPart.Name }}</a></li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+                <div class="col-6 col-md-3">
+                    <h3>Redes sociais</h3>
+                    <ul class="list-unstyled"><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">YouTube</a></li></ul>
+                </div>
+            </div>
+            <p class="pn-copy">&copy; {{ "now" | date: "%Y" }} {{ Site.SiteName }}. Conteúdo de demonstração.</p>
+        </div>
+    </footer>
+    {% resources type: "FootScript" %}
+</body>
+</html>

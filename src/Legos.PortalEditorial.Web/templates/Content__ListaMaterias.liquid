@@ -1,0 +1,11 @@
+{% assign ci = Model.ContentItem %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+{% assign pagina = Request.Query.pagina | first | default: "1" | plus: 0 %}{% if pagina < 1 %}{% assign pagina = 1 %}{% endif %}
+{% assign tam = 10 %}{% assign pular = pagina | minus: 1 | times: tam %}
+{% assign itens = Queries.MateriasRecentes | query: limit: tam, offset: pular %}
+<div class="pn-cabecalho"><a class="pn-voltar" href="javascript:history.back()">&larr; Voltar</a><h1>{{ ci.DisplayText }}</h1><p>Todas as matérias, da mais recente para a mais antiga.</p></div>
+<div class="pn-lista-itens">{% for it in itens %}{{ it | shape_build_display: "Linha" | shape_render }}{% else %}<p>Nenhuma matéria publicada ainda.</p>{% endfor %}</div>
+<nav class="pn-paginacao">
+    {% if pagina > 1 %}<a href="?pagina={{ pagina | minus: 1 }}">&larr; Anteriores</a>{% endif %}
+    {% if itens.size == tam %}<a href="?pagina={{ pagina | plus: 1 }}">Carregar mais &rarr;</a>{% endif %}
+</nav>

@@ -1,0 +1,9 @@
+{% assign ci = Model.ContentItem %}{% assign f = ci.Content.Fornecedor %}{% assign cats = f.Categoria | taxonomy_terms %}
+<article class="pn-item" style="grid-template-columns:1fr">
+    <div>
+        {% for c in cats %}<a class="pn-tag me-1" href="{{ c | display_url }}">{{ c.DisplayText }}</a>{% endfor %}
+        <h3><a href="{{ ci | display_url }}">{{ ci.DisplayText }}</a></h3>
+        <p class="pn-desc mb-1">{{ f.Resumo.Text }}</p>
+        <div class="pn-meta">{{ f.Local.Text }}</div>
+    </div>
+</article>

@@ -1,0 +1,20 @@
+{
+  "name": "LeadCaptureSite",
+  "displayName": "Site novo + Captura de Leads",
+  "description": "Recipe de setup: cria o site com a recipe 'Blog' (tema e conteúdo base) e em seguida aplica a recipe 'LeadCapture'. Troque 'Blog' por outra recipe de setup se preferir (ex.: 'Agency', 'SaaS').",
+  "author": "Carlos Eduardo Miranda",
+  "website": "https://github.com/cadumiranda",
+  "version": "1.0.0",
+  "issetuprecipe": true,
+  "categories": [ "default" ],
+  "tags": [ "lead" ],
+  "steps": [
+    {
+      "name": "recipes",
+      "Values": [
+        { "executionid": "LeadCaptureSite", "name": "Blog" },
+        { "executionid": "LeadCaptureSite", "name": "LeadCapture" }
+      ]
+    }
+  ]
+}

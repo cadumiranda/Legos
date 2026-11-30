@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Legos.PortalEditorial.Web": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5111",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

@@ -1,0 +1,975 @@
+{
+  "name": "LeadCapture",
+  "displayName": "Captura de Leads (double opt-in)",
+  "description": "Formulário público de inscrição, cadastro do Lead, e-mail ao admin, confirmação por e-mail (double opt-in) e página de conteúdo liberado. Só recursos nativos do Orchard Core.",
+  "author": "Carlos Eduardo Miranda",
+  "website": "https://github.com/cadumiranda",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [
+    "marketing"
+  ],
+  "tags": [
+    "lead",
+    "forms",
+    "workflows",
+    "double-opt-in"
+  ],
+  "steps": [
+    {
+      "name": "Feature",
+      "enable": [
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.ContentFields",
+        "OrchardCore.Title",
+        "OrchardCore.Autoroute",
+        "OrchardCore.Html",
+        "OrchardCore.Liquid",
+        "OrchardCore.Widgets",
+        "OrchardCore.Flows",
+        "OrchardCore.Forms",
+        "OrchardCore.Scripting",
+        "OrchardCore.Workflows",
+        "OrchardCore.Workflows.Http",
+        "OrchardCore.Email",
+        "OrchardCore.Email.Smtp"
+      ]
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "LandingPage",
+          "DisplayName": "Página de captura",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": true
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2",
+                  "Editor": "Wysiwyg"
+                }
+              }
+            },
+            {
+              "PartName": "FlowPart",
+              "Name": "FlowPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Lead",
+          "DisplayName": "Lead",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": false,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "Lead",
+              "Name": "Lead",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "Lead",
+          "Settings": {
+            "ContentPartSettings": {
+              "Attachable": false
+            }
+          },
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Nome",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Nome",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Hint": "",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Email",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "E-mail",
+                  "Position": "1",
+                  "Editor": "Email"
+                },
+                "TextFieldSettings": {
+                  "Hint": "",
+                  "Required": true
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Status",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Status",
+                  "Position": "2",
+                  "Editor": "PredefinedList"
+                },
+                "TextFieldSettings": {
+                  "Hint": "",
+                  "Required": false
+                },
+                "TextFieldPredefinedListEditorSettings": {
+                  "Options": [
+                    {
+                      "name": "Pendente",
+                      "value": "Pendente"
+                    },
+                    {
+                      "name": "Confirmado",
+                      "value": "Confirmado"
+                    }
+                  ],
+                  "Editor": 1,
+                  "DefaultValue": "Pendente"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WorkflowType",
+      "data": [
+        {
+          "WorkflowTypeId": "leadcaptura0wf000000000001",
+          "Name": "Lead - Captura",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "LockTimeout": 0,
+          "LockExpiration": 0,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "lchttpevent000000000000000",
+              "Name": "HttpRequestEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "POST do formulário de inscrição"
+                },
+                "HttpMethod": "POST",
+                "Url": "",
+                "ValidateAntiforgeryToken": true,
+                "TokenLifeSpan": 0,
+                "FormLocationKey": "lead-form"
+              }
+            },
+            {
+              "ActivityId": "lcbindmodel000000000000000",
+              "Name": "BindModelStateTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Ligar formulário ao ModelState"
+                }
+              }
+            },
+            {
+              "ActivityId": "lcvalfield0000000000000000",
+              "Name": "ValidateFormFieldTask",
+              "X": 600,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "E-mail obrigatório"
+                },
+                "FieldName": "Email",
+                "ErrorMessage": "Informe seu e-mail."
+              }
+            },
+            {
+              "ActivityId": "lcvalemail0000000000000000",
+              "Name": "ScriptTask",
+              "X": 900,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Validar formato do e-mail"
+                },
+                "AvailableOutcomes": [
+                  "Valid",
+                  "Invalid"
+                ],
+                "Script": {
+                  "Expression": "var email = String(requestForm('Email') || '').trim().toLowerCase();\nvar nome = String(requestForm('Nome') || '').trim();\nsetProperty('LeadEmail', email);\nsetProperty('LeadNome', nome);\nvar ok = email.length <= 254 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email);\nsetOutcome(ok ? 'Valid' : 'Invalid');"
+                }
+              }
+            },
+            {
+              "ActivityId": "lcaddemailerr0000000000000",
+              "Name": "AddModelValidationErrorTask",
+              "X": 900,
+              "Y": 150,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Erro: e-mail inválido"
+                },
+                "Key": "Email",
+                "ErrorMessage": "Informe um e-mail válido (ex.: nome@dominio.com)."
+              }
+            },
+            {
+              "ActivityId": "lcvalform00000000000000000",
+              "Name": "ValidateFormTask",
+              "X": 600,
+              "Y": 250,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Formulário válido?"
+                }
+              }
+            },
+            {
+              "ActivityId": "lcredirform000000000000000",
+              "Name": "HttpRedirectToFormLocationTask",
+              "X": 300,
+              "Y": 350,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Voltar ao formulário com erros"
+                },
+                "FormLocationKey": "lead-form"
+              }
+            },
+            {
+              "ActivityId": "lcredirformfb0000000000000",
+              "Name": "HttpRedirectTask",
+              "X": 0,
+              "Y": 450,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Voltar para /inscreva-se (fallback)"
+                },
+                "Location": {
+                  "Expression": "[js: getUrlPrefix('/inscreva-se')]"
+                },
+                "Permanent": false
+              }
+            },
+            {
+              "ActivityId": "lccreatelead00000000000000",
+              "Name": "CreateContentTask",
+              "X": 900,
+              "Y": 350,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Cadastrar Lead (Pendente)"
+                },
+                "ContentType": "Lead",
+                "Publish": false,
+                "ContentProperties": {
+                  "Expression": "{\n  \"DisplayText\": \"{{ Workflow.Properties.LeadEmail }}\",\n  \"Lead\": {\n    \"Nome\": { \"Text\": \"{{ Workflow.Properties.LeadNome }}\" },\n    \"Email\": { \"Text\": \"{{ Workflow.Properties.LeadEmail }}\" },\n    \"Status\": { \"Text\": \"Pendente\" }\n  }\n}"
+                }
+              }
+            },
+            {
+              "ActivityId": "lccreatefail00000000000000",
+              "Name": "AddModelValidationErrorTask",
+              "X": 600,
+              "Y": 450,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Erro ao cadastrar"
+                },
+                "Key": "",
+                "ErrorMessage": "Não foi possível concluir sua inscrição agora. Tente novamente em instantes."
+              }
+            },
+            {
+              "ActivityId": "lcmakeurl00000000000000000",
+              "Name": "ScriptTask",
+              "X": 1200,
+              "Y": 350,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Gerar link de confirmação (signal)"
+                },
+                "AvailableOutcomes": [
+                  "Done"
+                ],
+                "Script": {
+                  "Expression": "setProperty('ConfirmUrl', absoluteUrl(signalUrl('confirmar-lead')));\nsetOutcome('Done');"
+                }
+              }
+            },
+            {
+              "ActivityId": "lcmailadmin000000000000000",
+              "Name": "EmailTask",
+              "X": 1200,
+              "Y": 500,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "E-mail para o administrador"
+                },
+                "Author": {
+                  "Expression": ""
+                },
+                "Sender": {
+                  "Expression": ""
+                },
+                "ReplyTo": {
+                  "Expression": "{{ Workflow.Properties.LeadEmail }}"
+                },
+                "Recipients": {
+                  "Expression": "admin@example.com"
+                },
+                "Cc": {
+                  "Expression": ""
+                },
+                "Bcc": {
+                  "Expression": ""
+                },
+                "Subject": {
+                  "Expression": "Novo lead cadastrado: {{ Workflow.Properties.LeadEmail }}"
+                },
+                "BodyFormat": 2,
+                "TextBody": {
+                  "Expression": ""
+                },
+                "HtmlBody": {
+                  "Expression": "<p>Um novo lead se cadastrou em {{ Site.SiteName }}.</p>\n<ul>\n  <li><strong>Nome:</strong> {{ Workflow.Properties.LeadNome | default: \"(não informado)\" }}</li>\n  <li><strong>E-mail:</strong> {{ Workflow.Properties.LeadEmail }}</li>\n  <li><strong>Status:</strong> Pendente (aguardando confirmação)</li>\n</ul>\n<p>Veja todos os leads no painel: Conteúdo &gt; Itens de conteúdo &gt; filtro \"Lead\".</p>"
+                }
+              }
+            },
+            {
+              "ActivityId": "lcmaillead0000000000000000",
+              "Name": "EmailTask",
+              "X": 1200,
+              "Y": 650,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "E-mail de confirmação para o lead"
+                },
+                "Author": {
+                  "Expression": ""
+                },
+                "Sender": {
+                  "Expression": ""
+                },
+                "ReplyTo": {
+                  "Expression": ""
+                },
+                "Recipients": {
+                  "Expression": "{{ Workflow.Properties.LeadEmail }}"
+                },
+                "Cc": {
+                  "Expression": ""
+                },
+                "Bcc": {
+                  "Expression": ""
+                },
+                "Subject": {
+                  "Expression": "Confirme sua inscrição em {{ Site.SiteName }}"
+                },
+                "BodyFormat": 0,
+                "TextBody": {
+                  "Expression": "Olá!\n\nRecebemos seu pedido de inscrição na lista de {{ Site.SiteName }}.\nPara confirmar e liberar o acesso ao conteúdo, abra o link abaixo:\n\n{{ Workflow.Properties.ConfirmUrl | raw }}\n\nO link vale por 7 dias. Se você não pediu esta inscrição, ignore este e-mail."
+                },
+                "HtmlBody": {
+                  "Expression": "<p>Olá{% if Workflow.Properties.LeadNome != \"\" %}, {{ Workflow.Properties.LeadNome }}{% endif %}!</p>\n<p>Recebemos seu pedido de inscrição na lista de {{ Site.SiteName }}.</p>\n<p>Para confirmar e liberar o acesso ao conteúdo, clique no link abaixo:</p>\n<p><a href=\"{{ Workflow.Properties.ConfirmUrl | raw }}\">Confirmar minha inscrição</a></p>\n<p>O link vale por 7 dias. Se você não pediu esta inscrição, é só ignorar este e-mail.</p>"
+                }
+              }
+            },
+            {
+              "ActivityId": "lclogadmin0000000000000000",
+              "Name": "LogTask",
+              "X": 1500,
+              "Y": 500,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Log: falha no e-mail ao admin"
+                },
+                "LogLevel": 4,
+                "Text": {
+                  "Expression": "LeadCapture: falha ao enviar e-mail ao admin sobre {{ Workflow.Properties.LeadEmail }}. Verifique as configurações de SMTP."
+                }
+              }
+            },
+            {
+              "ActivityId": "lcloglead00000000000000000",
+              "Name": "LogTask",
+              "X": 1500,
+              "Y": 650,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Log: falha no e-mail ao lead"
+                },
+                "LogLevel": 4,
+                "Text": {
+                  "Expression": "LeadCapture: falha ao enviar e-mail de confirmação para {{ Workflow.Properties.LeadEmail }}. Verifique as configurações de SMTP."
+                }
+              }
+            },
+            {
+              "ActivityId": "lcredirverify0000000000000",
+              "Name": "HttpRedirectTask",
+              "X": 1200,
+              "Y": 800,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Ir para /verifique-seu-email"
+                },
+                "Location": {
+                  "Expression": "[js: getUrlPrefix('/verifique-seu-email')]"
+                },
+                "Permanent": false
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "Id": 0,
+              "SourceActivityId": "lchttpevent000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcbindmodel000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcbindmodel000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcvalfield0000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcvalfield0000000000000000",
+              "SourceOutcomeName": "Valid",
+              "DestinationActivityId": "lcvalemail0000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcvalfield0000000000000000",
+              "SourceOutcomeName": "Invalid",
+              "DestinationActivityId": "lcvalform00000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcvalemail0000000000000000",
+              "SourceOutcomeName": "Valid",
+              "DestinationActivityId": "lcvalform00000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcvalemail0000000000000000",
+              "SourceOutcomeName": "Invalid",
+              "DestinationActivityId": "lcaddemailerr0000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcaddemailerr0000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcvalform00000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcvalform00000000000000000",
+              "SourceOutcomeName": "Invalid",
+              "DestinationActivityId": "lcredirform000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcredirform000000000000000",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "lcredirformfb0000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcvalform00000000000000000",
+              "SourceOutcomeName": "Valid",
+              "DestinationActivityId": "lccreatelead00000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lccreatelead00000000000000",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "lccreatefail00000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lccreatefail00000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcredirform000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lccreatelead00000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcmakeurl00000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcmakeurl00000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcmailadmin000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcmailadmin000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcmaillead0000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcmailadmin000000000000000",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "lclogadmin0000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lclogadmin0000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcmaillead0000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcmaillead0000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcredirverify0000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcmaillead0000000000000000",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "lcloglead00000000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcloglead00000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcredirverify0000000000000"
+            }
+          ]
+        },
+        {
+          "WorkflowTypeId": "leadconfirma0wf00000000001",
+          "Name": "Lead - Confirmação",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "LockTimeout": 0,
+          "LockExpiration": 0,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "lcsignal000000000000000000",
+              "Name": "SignalEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Clique no link de confirmação"
+                },
+                "SignalName": {
+                  "Expression": "confirmar-lead"
+                }
+              }
+            },
+            {
+              "ActivityId": "lcupdatelead00000000000000",
+              "Name": "UpdateContentTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Marcar Lead como Confirmado"
+                },
+                "Content": {
+                  "Expression": "correlationId()"
+                },
+                "Publish": false,
+                "ContentProperties": {
+                  "Expression": "{ \"Lead\": { \"Status\": { \"Text\": \"Confirmado\" } } }"
+                }
+              }
+            },
+            {
+              "ActivityId": "lcredircontent000000000000",
+              "Name": "HttpRedirectTask",
+              "X": 600,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "ActivityMetadata": {
+                  "Title": "Ir para /conteudo-liberado"
+                },
+                "Location": {
+                  "Expression": "[js: getUrlPrefix('/conteudo-liberado')]"
+                },
+                "Permanent": false
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "Id": 0,
+              "SourceActivityId": "lcsignal000000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcupdatelead00000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcupdatelead00000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "lcredircontent000000000000"
+            },
+            {
+              "Id": 0,
+              "SourceActivityId": "lcupdatelead00000000000000",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "lcredircontent000000000000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "data": [
+        {
+          "ContentItemId": "leadpage0inscrevase0000001",
+          "ContentType": "LandingPage",
+          "DisplayText": "Inscreva-se",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Inscreva-se"
+          },
+          "AutoroutePart": {
+            "Path": "inscreva-se",
+            "SetHomepage": false
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Deixe seu e-mail para receber o conteúdo gratuito. Você vai receber um e-mail para confirmar a inscrição.</p>"
+          },
+          "FlowPart": {
+            "Widgets": [
+              {
+                "ContentItemId": "leadform0widget00000000001",
+                "ContentItemVersionId": null,
+                "ContentType": "Form",
+                "DisplayText": "Formulário de inscrição",
+                "Latest": false,
+                "Published": false,
+                "Owner": null,
+                "Author": "admin",
+                "TitlePart": {
+                  "Title": "Formulário de inscrição"
+                },
+                "FormElementPart": {
+                  "Id": "lead-form"
+                },
+                "FormPart": {
+                  "Action": "[js: getUrlPrefix('/workflows/invoke/' + encodeURI(createWorkflowToken('leadcaptura0wf000000000001', 'lchttpevent000000000000000', 0)))]",
+                  "Method": "POST",
+                  "EncType": null,
+                  "EnableAntiForgeryToken": true,
+                  "SaveFormLocation": true,
+                  "WorkflowTypeId": "leadcaptura0wf000000000001"
+                },
+                "FlowPart": {
+                  "Widgets": [
+                    {
+                      "ContentItemId": "leadform0summary0000000001",
+                      "ContentItemVersionId": null,
+                      "ContentType": "ValidationSummary",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "admin",
+                      "ValidationSummaryPart": {
+                        "ModelOnly": false
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "leadform0labelnome00000001",
+                      "ContentItemVersionId": null,
+                      "ContentType": "Label",
+                      "DisplayText": "Seu nome (opcional)",
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "admin",
+                      "TitlePart": {
+                        "Title": "Seu nome (opcional)"
+                      },
+                      "FormElementPart": {
+                        "Id": "lead-nome-label"
+                      },
+                      "LabelPart": {
+                        "For": "lead-nome"
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "leadform0inputnome00000001",
+                      "ContentItemVersionId": null,
+                      "ContentType": "Input",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "admin",
+                      "FormInputElementPart": {
+                        "Name": "Nome"
+                      },
+                      "FormElementPart": {
+                        "Id": "lead-nome"
+                      },
+                      "FormElementLabelPart": {
+                        "Option": 0,
+                        "Label": null
+                      },
+                      "InputPart": {
+                        "Type": "text",
+                        "DefaultValue": null,
+                        "Placeholder": "Como podemos te chamar?"
+                      },
+                      "FormElementValidationPart": {
+                        "Option": 0
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "leadform0labelemail0000001",
+                      "ContentItemVersionId": null,
+                      "ContentType": "Label",
+                      "DisplayText": "Seu melhor e-mail *",
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "admin",
+                      "TitlePart": {
+                        "Title": "Seu melhor e-mail *"
+                      },
+                      "FormElementPart": {
+                        "Id": "lead-email-label"
+                      },
+                      "LabelPart": {
+                        "For": "lead-email"
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "leadform0inputemail0000001",
+                      "ContentItemVersionId": null,
+                      "ContentType": "Input",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "admin",
+                      "FormInputElementPart": {
+                        "Name": "Email"
+                      },
+                      "FormElementPart": {
+                        "Id": "lead-email"
+                      },
+                      "FormElementLabelPart": {
+                        "Option": 0,
+                        "Label": null
+                      },
+                      "InputPart": {
+                        "Type": "email",
+                        "DefaultValue": null,
+                        "Placeholder": "nome@dominio.com"
+                      },
+                      "FormElementValidationPart": {
+                        "Option": 0
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "leadform0validemail0000001",
+                      "ContentItemVersionId": null,
+                      "ContentType": "Validation",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "admin",
+                      "ValidationPart": {
+                        "For": "Email"
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    },
+                    {
+                      "ContentItemId": "leadform0button00000000001",
+                      "ContentItemVersionId": null,
+                      "ContentType": "Button",
+                      "DisplayText": null,
+                      "Latest": false,
+                      "Published": false,
+                      "Owner": null,
+                      "Author": "admin",
+                      "FormInputElementPart": {
+                        "Name": "enviar"
+                      },
+                      "FormElementPart": {
+                        "Id": "lead-enviar"
+                      },
+                      "ButtonPart": {
+                        "Text": "Quero receber o conteúdo",
+                        "Type": "submit"
+                      },
+                      "FlowMetadata": {
+                        "Alignment": 3,
+                        "Size": 100
+                      }
+                    }
+                  ]
+                },
+                "FlowMetadata": {
+                  "Alignment": 3,
+                  "Size": 100
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "leadpage0verifique00000001",
+          "ContentType": "LandingPage",
+          "DisplayText": "Verifique seu e-mail",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Verifique seu e-mail"
+          },
+          "AutoroutePart": {
+            "Path": "verifique-seu-email",
+            "SetHomepage": false
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Pronto! Enviamos um e-mail para você com um link de confirmação.</p><p>Abra sua caixa de entrada (e o spam/promoções) e clique em <strong>Confirmar minha inscrição</strong> para liberar o conteúdo.</p>"
+          },
+          "FlowPart": {
+            "Widgets": []
+          }
+        },
+        {
+          "ContentItemId": "leadpage0conteudo000000001",
+          "ContentType": "LandingPage",
+          "DisplayText": "Conteúdo liberado",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Conteúdo liberado"
+          },
+          "AutoroutePart": {
+            "Path": "conteudo-liberado",
+            "SetHomepage": false
+          },
+          "HtmlBodyPart": {
+            "Html": "<p>Inscrição confirmada. Obrigado!</p><p><a href=\"https://example.com/TROCAR-link-do-conteudo\">Clique aqui para acessar o conteúdo</a></p>"
+          },
+          "FlowPart": {
+            "Widgets": []
+          }
+        }
+      ]
+    }
+  ]
+}
