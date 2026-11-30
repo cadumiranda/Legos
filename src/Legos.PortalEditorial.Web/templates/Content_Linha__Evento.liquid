@@ -1,0 +1,9 @@
+{% assign ci = Model.ContentItem %}{% assign e = ci.Content.Evento %}
+<article class="pn-item">
+    <a href="{{ ci | display_url }}">{% if e.Imagem.Paths.size > 0 %}<img src="{{ e.Imagem.Paths[0] | asset_url | resize_url: width: 480 }}" alt="{{ ci.DisplayText }}" loading="lazy">{% endif %}</a>
+    <div>
+        <span class="pn-tag">{{ e.Inicio.Value | local | date: "%d/%m/%Y" }}</span>
+        <h3><a href="{{ ci | display_url }}">{{ ci.DisplayText }}</a></h3>
+        <div class="pn-meta">{{ e.Local.Text }}</div>
+    </div>
+</article>

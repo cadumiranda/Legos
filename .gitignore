@@ -1,0 +1,31 @@
+# Build
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Test
+[Tt]est[Rr]esult*/
+*.trx
+coverage*.json
+
+# Orchard Core (dados locais, logs, chaves do Data Protection, SQLite)
+**/App_Data/
+
+# Traduções do pacote OrchardCore.Translations, copiadas para o projeto no build
+**/Localization/

@@ -1,0 +1,36 @@
+{% assign ci = Model.ContentItem %}{% assign l = ci.Content.ListaMaisVendidos %}
+{% assign itens = ci.Content.Itens.ContentItems %}
+{% assign cats = "Geral|Ficção|Não Ficção Trade|Não Ficção Especialista|Infantil e Juvenil" | split: "|" %}
+<section class="pn-ranking">
+    <div class="pn-cabecalho">
+        <span class="pn-tag">Mais vendidos</span>
+        <h1>{{ ci.DisplayText }}</h1>
+        <p>{{ l.Periodo.Text }}</p>
+    </div>
+    <ul class="nav nav-tabs" role="tablist">
+    {% for c in cats %}
+        <li class="nav-item" role="presentation"><button class="nav-link{% if forloop.first %} active{% endif %}" data-bs-toggle="tab" data-bs-target="#rk-{{ forloop.index }}" type="button" role="tab">{{ c }}</button></li>
+    {% endfor %}
+    </ul>
+    <div class="tab-content">
+    {% for c in cats %}
+        <div class="tab-pane fade{% if forloop.first %} show active{% endif %}" id="rk-{{ forloop.index }}" role="tabpanel">
+            <table>
+                <thead><tr><th>#</th><th>Sem. ant.</th><th>Livro</th><th>Editora</th><th class="text-end">Exemplares</th></tr></thead>
+                <tbody>
+                {% for it in itens %}{% assign p = it.PosicaoRanking %}{% if p.Categoria.Text == c %}
+                <tr>
+                    <td class="pn-pos">{{ p.Posicao.Value }}</td>
+                    <td>{% if p.PosicaoAnterior.Value %}{% if p.PosicaoAnterior.Value > p.Posicao.Value %}<span class="pn-var-up">&#9650; {{ p.PosicaoAnterior.Value }}</span>{% elsif p.PosicaoAnterior.Value < p.Posicao.Value %}<span class="pn-var-down">&#9660; {{ p.PosicaoAnterior.Value }}</span>{% else %}= {{ p.PosicaoAnterior.Value }}{% endif %}{% else %}<span class="pn-var-new">NOVO</span>{% endif %}</td>
+                    <td><strong>{{ it.TitlePart.Title }}</strong><br><span class="pn-meta">{{ p.Autor.Text }}</span></td>
+                    <td>{{ p.Editora.Text }}</td>
+                    <td class="text-end">{{ p.Exemplares.Value }}</td>
+                </tr>
+                {% endif %}{% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endfor %}
+    </div>
+    {% if l.Nota.Text %}<p class="pn-meta mt-3">{{ l.Nota.Text }}</p>{% endif %}
+</section>
