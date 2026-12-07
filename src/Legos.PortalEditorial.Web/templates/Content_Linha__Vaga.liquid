@@ -1,0 +1,9 @@
+{% assign ci = Model.ContentItem %}{% assign v = ci.Content.Vaga %}{% assign areas = v.Area | taxonomy_terms %}
+<article class="pn-item" style="grid-template-columns:1fr">
+    <div>
+        {% if areas.size > 0 %}<a class="pn-tag" href="{{ areas[0] | display_url }}">{{ areas[0].DisplayText }}</a>{% endif %}
+        <h3><a href="{{ ci | display_url }}">{{ ci.DisplayText }}</a></h3>
+        <p class="pn-desc mb-1">Vaga {{ v.Modelo.Text | downcase }} em {{ v.Local.Text }}</p>
+        <div class="pn-meta">{{ v.Empresa.Text }} &bull; {{ ci.PublishedUtc | local | date: "%d %B %Y" }}</div>
+    </div>
+</article>

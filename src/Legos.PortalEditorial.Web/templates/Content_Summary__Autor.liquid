@@ -1,0 +1,7 @@
+{% assign ci = Model.ContentItem %}{% assign a = ci.Content.Autor %}
+<div class="pn-autor">
+    {% if a.Foto.Paths.size > 0 %}<a href="{{ ci | display_url }}"><img src="{{ a.Foto.Paths[0] | asset_url | resize_url: width: 240 }}" alt="{{ ci.DisplayText }}" loading="lazy"></a>{% endif %}
+    <h3><a href="{{ ci | display_url }}">{{ ci.DisplayText }}</a></h3>
+    {% if a.NomeColuna.Text %}<p class="pn-meta mb-2">{{ a.NomeColuna.Text }}</p>{% endif %}
+    <a class="pn-meta" href="{{ ci | display_url }}">Veja mais &rarr;</a>
+</div>

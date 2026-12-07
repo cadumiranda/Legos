@@ -1,0 +1,19 @@
+{% assign ci = Model.ContentItem %}{% assign a = ci.Content.Autor %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+{% assign posts = Queries.MateriasPorAutor | query: autorId: ci.ContentItemId, limit: 50 %}
+<div class="pn-cabecalho">
+    <a class="pn-voltar" href="javascript:history.back()">&larr; Voltar</a>
+    <div class="d-flex gap-4 align-items-center">
+        {% if a.Foto.Paths.size > 0 %}<img src="{{ a.Foto.Paths[0] | asset_url | resize_url: width: 240 }}" alt="{{ ci.DisplayText }}" style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:1.5px solid #111">{% endif %}
+        <div>
+            {% if a.Colunista.Value %}<span class="pn-tag">Coluna</span>{% endif %}
+            <h1 class="mb-1">{{ ci.DisplayText }}</h1>
+            {% if a.NomeColuna.Text %}<p class="mb-1"><em>{{ a.NomeColuna.Text }}</em></p>{% endif %}
+            <p class="mb-1">{{ a.Bio.Text }}</p>
+            <span class="pn-meta">{{ posts.size }} posts</span>
+        </div>
+    </div>
+</div>
+<div class="pn-lista-itens">
+{% for it in posts %}{{ it | shape_build_display: "Linha" | shape_render }}{% else %}<p>Ainda não há textos publicados.</p>{% endfor %}
+</div>

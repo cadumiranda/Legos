@@ -1,0 +1,54 @@
+{% assign ci = Model.ContentItem %}{% assign m = ci.Content.Materia %}
+{% assign eds = m.Editoria | taxonomy_terms %}{% assign aus = m.Autor.ContentItemIds | content_item_id %}{% assign tags = m.Tags | taxonomy_terms %}
+{% assign palavras = ci.Content.HtmlBodyPart.Html | strip_html | split: " " | size %}{% assign minutos = palavras | divided_by: 200 | plus: 1 %}
+{% assign url = ci | display_url | absolute_url %}{% assign urlenc = url | url_encode %}{% assign titenc = ci.DisplayText | url_encode %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+<article class="pn-artigo">
+    <a class="pn-voltar" href="javascript:history.back()">&larr; Voltar</a><br>
+    {% if eds.size > 0 %}<a class="pn-tag" href="{{ eds[0] | display_url }}">{{ eds[0].DisplayText }}</a>{% endif %}
+    <h1>{{ ci.DisplayText }}</h1>
+    <div class="pn-artigo-about">
+        {% if aus.size > 0 %}{% assign au = aus[0] %}
+        {% if au.Content.Autor.Foto.Paths.size > 0 %}<img src="{{ au.Content.Autor.Foto.Paths[0] | asset_url | resize_url: width: 100 }}" alt="{{ au.DisplayText }}">{% endif %}
+        <a href="{{ au | display_url }}"><strong>{{ au.DisplayText }}</strong></a>{% endif %}
+        <span>{{ ci.PublishedUtc | local | date: "%d de %B de %Y" }}</span>
+        <span>{{ minutos }} min de leitura</span>
+    </div>
+    {% if m.Imagem.Paths.size > 0 %}
+    <figure class="mt-3"><img src="{{ m.Imagem.Paths[0] | asset_url | resize_url: width: 1024 }}" alt="{{ m.Legenda.Text | default: ci.DisplayText }}">{% if m.Legenda.Text %}<figcaption>{{ m.Legenda.Text }}</figcaption>{% endif %}</figure>
+    {% endif %}
+    {% if m.LinhaFina.Text %}<p class="pn-linha-fina">{{ m.LinhaFina.Text }}</p>{% endif %}
+    <div class="pn-corpo">{{ ci.Content.HtmlBodyPart.Html | raw }}</div>
+    {% if tags.size > 0 %}<div class="pn-tags mt-4"><strong>Tags:</strong> {% for t in tags %}<a href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>{% endif %}
+    <div class="pn-share mt-3"><strong>Compartilhar:</strong>
+        <a href="https://wa.me/?text={{ titenc }}%20{{ urlenc }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlenc }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlenc }}" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/intent/post?url={{ urlenc }}&text={{ titenc }}" target="_blank" rel="noopener">X</a>
+    </div>
+    <section class="pn-box pn-box-amarelo mt-4"><h2>Gostou deste conteúdo?</h2><p class="mb-2">Receba as principais notícias do mercado do livro no seu e-mail.</p><a class="pn-btn-preto d-inline-block text-center" style="max-width:260px" href="{{ '~/newsletter' | href }}">Assinar a newsletter</a></section>
+    {% if aus.size > 0 %}{% assign au = aus[0] %}
+    <div class="pn-autor-box">
+        {% if au.Content.Autor.Foto.Paths.size > 0 %}<img src="{{ au.Content.Autor.Foto.Paths[0] | asset_url | resize_url: width: 160 }}" alt="{{ au.DisplayText }}">{% endif %}
+        <div><strong>{{ au.DisplayText }}</strong><p class="mb-1 pn-meta">{{ au.Content.Autor.Bio.Text | truncate: 160 }}</p><a href="{{ au | display_url }}">Ver todos os artigos &rarr;</a></div>
+    </div>
+    {% endif %}
+    {% if eds.size > 0 %}
+    {% assign rel = Queries.ItensPorTermo | query: termId: eds[0].ContentItemId, limit: 4, offset: 0 %}
+    <section class="pn-bloco mt-4">
+        <div class="pn-bloco-titulo"><h2>Leia também</h2><a href="{{ eds[0] | display_url }}">Ver mais &rarr;</a></div>
+        <div class="row g-3">
+        {% assign mostrados = 0 %}{% assign vistos = ci.ContentItemId %}
+        {% for r in rel %}{% if r.ContentItemId != ci.ContentItemId and mostrados < 3 %}
+            <div class="col-md-4">{{ r | shape_build_display: "Summary" | shape_render }}</div>{% assign mostrados = mostrados | plus: 1 %}{% assign vistos = vistos | append: "," | append: r.ContentItemId %}
+        {% endif %}{% endfor %}
+        {% if mostrados < 3 %}{% comment %} editoria com poucas matérias: completa com as mais recentes {% endcomment %}
+        {% assign recentes = Queries.MateriasRecentes | query: limit: 6, offset: 0 %}
+        {% for r in recentes %}{% unless vistos contains r.ContentItemId %}{% if mostrados < 3 %}
+            <div class="col-md-4">{{ r | shape_build_display: "Summary" | shape_render }}</div>{% assign mostrados = mostrados | plus: 1 %}
+        {% endif %}{% endunless %}{% endfor %}
+        {% endif %}
+        </div>
+    </section>
+    {% endif %}
+</article>

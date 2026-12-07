@@ -1,0 +1,5 @@
+{% assign ci = Model.ContentItem %}
+{% if ci.ContentItemId != "__PG_HOME__" %}{% page_title_add_segment ci.DisplayText, position: "before" %}
+<div class="pn-cabecalho"><h1>{{ ci.DisplayText }}</h1></div>{% endif %}
+{% if ci.Content.HtmlBodyPart.Html %}<div class="pn-corpo mb-4">{{ ci.Content.HtmlBodyPart.Html | raw }}</div>{% endif %}
+{{ Model.Content.FlowPart | shape_render }}

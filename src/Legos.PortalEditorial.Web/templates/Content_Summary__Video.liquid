@@ -1,0 +1,5 @@
+{% assign ci = Model.ContentItem %}{% assign v = ci.Content.Video %}
+<article class="pn-card">
+    {% if v.Capa.Paths.size > 0 %}<a href="{{ ci | display_url }}"><img src="{{ v.Capa.Paths[0] | asset_url | resize_url: width: 480 }}" alt="{{ ci.DisplayText }}" loading="lazy"></a>{% endif %}
+    <div class="pn-card-txt"><span class="pn-tag">&#9654; Vídeo</span><h3><a href="{{ ci | display_url }}">{{ ci.DisplayText }}</a></h3></div>
+</article>

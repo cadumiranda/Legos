@@ -1,0 +1,10 @@
+{% assign ci = Model.ContentItem %}{% assign m = ci.Content.Materia %}
+{% assign eds = m.Editoria | taxonomy_terms %}{% assign aus = m.Autor.ContentItemIds | content_item_id %}
+<article class="pn-mini">
+    {% if m.Imagem.Paths.size > 0 %}<a href="{{ ci | display_url }}"><img src="{{ m.Imagem.Paths[0] | asset_url | resize_url: width: 480 }}" alt="{{ ci.DisplayText }}" loading="lazy"></a>{% endif %}
+    <div class="pn-card-txt">
+        {% if eds.size > 0 %}<span class="pn-tag">{{ eds[0].DisplayText }}</span>{% endif %}
+        <h3><a href="{{ ci | display_url }}">{{ ci.DisplayText }}</a></h3>
+        <div class="pn-meta">{% if aus.size > 0 %}{{ aus[0].DisplayText }} &bull; {% endif %}{{ ci.PublishedUtc | local | date: "%d %b %Y" }}</div>
+    </div>
+</article>

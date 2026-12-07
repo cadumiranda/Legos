@@ -1,0 +1,17 @@
+{% assign ci = Model.ContentItem %}{% assign f = ci.Content.Fornecedor %}{% assign cats = f.Categoria | taxonomy_terms %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+<article class="pn-artigo">
+    <a class="pn-voltar" href="{{ '~/fornecedores' | href }}">&larr; Voltar para Fornecedores</a>
+    <h1>{{ ci.DisplayText }}</h1>
+    <p class="pn-linha-fina">{{ f.Resumo.Text }}</p>
+    <div class="pn-ficha" style="grid-template-columns:repeat(2,1fr)">
+        <div><small>Categoria</small>{% for c in cats %}<a href="{{ c | display_url }}">{{ c.DisplayText }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
+        <div><small>Local</small>{{ f.Local.Text }}</div>
+    </div>
+    <h3>Sobre</h3><p>{{ f.Sobre.Text | newline_to_br }}</p>
+    {% if f.Servicos.Text %}<h3>Serviços</h3><ul>{% assign linhas = f.Servicos.Text | split: "
+" %}{% for l in linhas %}{% if l != "" %}<li>{{ l }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+    <h3>Contato</h3>
+    <details class="pn-box"><summary><strong>&#128274; Ver contato</strong></summary><p class="mt-2 mb-0">{{ f.Contato.Text }}{% if f.Site.Url %}<br><a href="{{ f.Site.Url }}" target="_blank" rel="noopener nofollow">{{ f.Site.Url }}</a>{% endif %}</p></details>
+    <p class="pn-meta">Cadastro enviado pelo fornecedor e aprovado pela equipe. Quer aparecer no guia? <a href="{{ '~/fornecedores/cadastrar' | href }}"><u>Cadastre-se</u></a>.</p>
+</article>

@@ -1,0 +1,21 @@
+{% assign ci = Model.ContentItem %}{% assign v = ci.Content.Vaga %}{% assign areas = v.Area | taxonomy_terms %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+<article class="pn-artigo">
+    <a class="pn-voltar" href="{{ '~/empregos' | href }}">&larr; Voltar para Empregos</a>
+    <h1>{{ ci.DisplayText }}</h1>
+    <div class="pn-artigo-about"><strong>{{ v.Empresa.Text }}</strong><span>{{ ci.PublishedUtc | local | date: "%d de %B de %Y" }}</span></div>
+    <div class="pn-ficha">
+        <div><small>Área</small>{% if areas.size > 0 %}<a href="{{ areas[0] | display_url }}">{{ areas[0].DisplayText }}</a>{% endif %}</div>
+        <div><small>Local</small>{{ v.Local.Text }}</div>
+        <div><small>Modelo</small>{{ v.Modelo.Text }}</div>
+    </div>
+    {% if v.Salario.Text %}<p><strong>Faixa salarial:</strong> {{ v.Salario.Text }}</p>{% endif %}
+    <h3>Sobre a vaga</h3><p>{{ v.Sobre.Text | newline_to_br }}</p>
+    <h3>Requisitos</h3><p>{{ v.Requisitos.Text | newline_to_br }}</p>
+    <h3>Como se candidatar</h3>
+    <details class="pn-box"><summary><strong>&#128274; Ver contato</strong></summary><p class="mt-2 mb-0">{{ v.Contato.Text }}</p></details>
+    <p class="pn-meta">Vaga enviada pela empresa e aprovada pela redação. Quer divulgar uma vaga? <a href="{{ '~/empregos/anunciar' | href }}"><u>Anuncie aqui</u></a>.</p>
+    {% assign mais = Queries.RecentesPorTipo | query: tipo: "Vaga", limit: 4 %}
+    <section class="pn-bloco mt-4"><div class="pn-bloco-titulo"><h2>Mais sobre empregos</h2></div>
+    <div class="pn-lista-itens">{% assign n = 0 %}{% for r in mais %}{% if r.ContentItemId != ci.ContentItemId and n < 3 %}{{ r | shape_build_display: "Linha" | shape_render }}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}</div></section>
+</article>

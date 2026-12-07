@@ -1,0 +1,2 @@
+{% assign ci = Model.ContentItem %}
+<article class="pn-item" style="grid-template-columns:1fr"><div><span class="pn-tag">Mais vendidos</span><h3><a href="{{ ci | display_url }}">{{ ci.DisplayText }}</a></h3><p class="pn-meta">{{ ci.Content.ListaMaisVendidos.Periodo.Text }}</p></div></article>
