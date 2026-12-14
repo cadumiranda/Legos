@@ -26,6 +26,8 @@ coverage*.json
 
 # Orchard Core (dados locais, logs, chaves do Data Protection, SQLite)
 **/App_Data/
+# Cache de mídia e de sitemap gerado em runtime
+**/wwwroot/Default/
 
 # Traduções do pacote OrchardCore.Translations, copiadas para o projeto no build
 **/Localization/
