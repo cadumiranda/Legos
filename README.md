@@ -15,6 +15,8 @@ Stack: Orchard Core 3.0.1, .NET 10.
 | `src/Legos.Leads` | Bloco. Recipe `LeadCapture` (formulário, lead, double opt-in). `issetuprecipe` é `false`: ela não monta um site sozinha. |
 | `src/Legos.Leads.Web` | Produto pequeno. Recipe de setup `LeadCaptureSite` ("Site novo + Captura de Leads"): roda `Blog` e depois `LeadCapture`. |
 | `src/Legos.PortalEditorial.Web` | Produto. Recipe de setup `PortalEditorial` ("Portal editorial"), o demo "Notícias do Livro". |
+| `src/Legos.Vitrine` | Bloco. Recipe `Vitrine` (lojas, taxonomias, blog, papéis, métricas). `issetuprecipe` é `false`. |
+| `src/Legos.PedeUmIfood.Web` | Produto. Recipe de setup `PedeUmIfood`: roda `Vitrine` e acrescenta o demo com lojas fictícias. |
 
 A recipe de setup dos leads **não** fica dentro do módulo. Ela compõe o tema Blog com o bloco, então é um produto, não um tijolo reutilizável. Se ela fosse do módulo, todo site que referencie `Legos.Leads` ofereceria "Site novo + Captura de Leads" na tela de setup, inclusive um portal que já tem a recipe dele. O arquivo original continua intacto, em `src/Legos.Leads.Web/Recipes/lead-capture.setup.recipe.json`.
 
@@ -38,6 +40,14 @@ dotnet run --project src/Legos.Leads.Web
 ```
 
 http://localhost:5211, recipe **Site novo + Captura de Leads**.
+
+A vitrine:
+
+```bash
+dotnet run --project src/Legos.PedeUmIfood.Web
+```
+
+http://localhost:5311, recipe **Pede Um Ifood**. Placeholders e o que a recipe semeia estão em `src/Legos.PedeUmIfood.Web/README.md`.
 
 `App_Data/` nasce ao lado do `.csproj` do produto (SQLite, logs, chaves do Data Protection). Apagar essa pasta volta o site para a tela de setup.
 

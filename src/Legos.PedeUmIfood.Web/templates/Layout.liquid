@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% page_title Site.SiteName, position: "after", separator: " · " %}</title>
+    {% resources type: "Meta" %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vitrine/site.css">
+    {% resources type: "HeadLink" %}
+    {% resources type: "Stylesheet" %}
+    {% resources type: "HeadScript" %}
+</head>
+<body class="vt">
+    <header class="top">
+        <div class="wrap top-row">
+            <a class="brand" href="{{ '~/' | href }}"><strong>{{ Site.SiteName }}</strong><span>Vitrine de delivery no bairro</span></a>
+            {% assign menu = Content["alias:main-menu"] %}
+            <nav class="nav desktop" aria-label="Principal">
+                {% for mi in menu.Content.MenuItemsListPart.MenuItems %}
+                <a href="{{ mi.LinkMenuItemPart.Url | href }}">{{ mi.LinkMenuItemPart.Name }}</a>
+                {% endfor %}
+            </nav>
+            <details class="nav-panel">
+                <summary class="menu-toggle">Menu</summary>
+                <nav class="nav" aria-label="Principal mobile">
+                    {% for mi in menu.Content.MenuItemsListPart.MenuItems %}
+                    <a href="{{ mi.LinkMenuItemPart.Url | href }}">{{ mi.LinkMenuItemPart.Name }}</a>
+                    {% endfor %}
+                </nav>
+            </details>
+        </div>
+    </header>
+    <div class="wrap">{% render_section "Messages", required: false %}</div>
+    <main>{% render_body %}</main>
+    <footer class="footer"><div class="wrap">{% render_section "Footer", required: false %}<p><a href="{{ '~/privacidade' | href }}">Política de privacidade</a></p></div></footer>
+    <script src="/vitrine/site.js" defer></script>
+    {% resources type: "FootScript" %}
+</body>
+</html>

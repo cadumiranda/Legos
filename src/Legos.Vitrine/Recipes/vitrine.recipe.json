@@ -1,0 +1,4531 @@
+{
+  "name": "Vitrine",
+  "displayName": "Vitrine de lojas",
+  "description": "Modelo reutilizável. Não monta o site sozinha.",
+  "author": "Legos",
+  "version": "1.0.0",
+  "issetuprecipe": false,
+  "categories": [
+    "conteudo"
+  ],
+  "tags": [
+    "vitrine"
+  ],
+  "steps": [
+    {
+      "name": "feature",
+      "enable": [
+        "OrchardCore.HomeRoute",
+        "OrchardCore.Admin",
+        "OrchardCore.Diagnostics",
+        "OrchardCore.Features",
+        "OrchardCore.Navigation",
+        "OrchardCore.Recipes",
+        "OrchardCore.Resources",
+        "OrchardCore.Roles",
+        "OrchardCore.Security",
+        "OrchardCore.Settings",
+        "OrchardCore.Themes",
+        "OrchardCore.Users",
+        "OrchardCore.Users.Registration",
+        "OrchardCore.Alias",
+        "OrchardCore.Autoroute",
+        "OrchardCore.Html",
+        "OrchardCore.Markdown",
+        "OrchardCore.ContentFields",
+        "OrchardCore.ContentFields.Indexing.SQL",
+        "OrchardCore.ContentPreview",
+        "OrchardCore.Contents",
+        "OrchardCore.ContentTypes",
+        "OrchardCore.Flows",
+        "OrchardCore.Widgets",
+        "OrchardCore.Lists",
+        "OrchardCore.Liquid",
+        "OrchardCore.Media",
+        "OrchardCore.Menu",
+        "OrchardCore.Queries",
+        "OrchardCore.Queries.Sql",
+        "OrchardCore.Title",
+        "OrchardCore.Templates",
+        "OrchardCore.Taxonomies",
+        "OrchardCore.Seo",
+        "OrchardCore.Sitemaps",
+        "OrchardCore.Feeds",
+        "OrchardCore.Scripting",
+        "OrchardCore.Workflows",
+        "OrchardCore.Workflows.Http",
+        "OrchardCore.Workflows.Timers",
+        "OrchardCore.Email",
+        "OrchardCore.Email.Smtp",
+        "OrchardCore.AuditTrail",
+        "OrchardCore.Indexing",
+        "OrchardCore.Lucene",
+        "OrchardCore.Search",
+        "OrchardCore.Layers",
+        "OrchardCore.Rules",
+        "OrchardCore.Spatial",
+        "OrchardCore.Localization",
+        "TheAdmin",
+        "TheTheme",
+        "SafeMode",
+        "Legos.Vitrine"
+      ]
+    },
+    {
+      "name": "ContentDefinition",
+      "ContentTypes": [
+        {
+          "Name": "Loja",
+          "DisplayName": "Loja",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            },
+            "FullTextAspectSettings": {
+              "IncludeFullTextTemplate": true,
+              "IncludeBodyAspect": true,
+              "IncludeDisplayText": true,
+              "FullTextTemplate": "{{ ContentItem.DisplayText }} {{ ContentItem.Content.MarkdownBodyPart.Markdown }} {{ ContentItem.Content.Loja.Endereco.Text }}"
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "loja/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "Loja",
+              "Name": "Loja",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4"
+                }
+              }
+            },
+            {
+              "PartName": "Horario",
+              "Name": "Horario",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "5",
+                  "DisplayName": "Horário"
+                }
+              }
+            },
+            {
+              "PartName": "BagPart",
+              "Name": "Canais",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "6",
+                  "DisplayName": "Canais de pedido"
+                },
+                "BagPartSettings": {
+                  "ContainedContentTypes": [
+                    "CanalDePedido"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "CanalDePedido",
+          "DisplayName": "Canal de pedido",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": false,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "CanalDePedido",
+              "Name": "CanalDePedido",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Pergunta",
+          "DisplayName": "Pergunta",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": false,
+              "Versionable": false,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "Pergunta",
+              "Name": "Pergunta",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Pagina",
+          "DisplayName": "Página",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": true
+                }
+              }
+            },
+            {
+              "PartName": "HtmlBodyPart",
+              "Name": "HtmlBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Blog",
+          "DisplayName": "Blog",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "ListPart",
+              "Name": "ListPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                },
+                "ListPartSettings": {
+                  "PageSize": 10,
+                  "ContainedContentTypes": [
+                    "BlogPost"
+                  ]
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "BlogPost",
+          "DisplayName": "Post do blog",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": true,
+              "Listable": true,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": true
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "blog/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false
+                }
+              }
+            },
+            {
+              "PartName": "MarkdownBodyPart",
+              "Name": "MarkdownBodyPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "PartName": "BlogPost",
+              "Name": "BlogPost",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "PartName": "BagPart",
+              "Name": "Perguntas",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "4",
+                  "DisplayName": "Perguntas"
+                },
+                "BagPartSettings": {
+                  "ContainedContentTypes": [
+                    "Pergunta"
+                  ]
+                }
+              }
+            },
+            {
+              "PartName": "SeoMetaPart",
+              "Name": "SeoMetaPart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Bairro",
+          "DisplayName": "Bairro",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "bairro/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "Bairro",
+              "Name": "Bairro",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Categoria",
+          "DisplayName": "Categoria",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "categoria/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "Categoria",
+              "Name": "Categoria",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FaixaPreco",
+          "DisplayName": "Faixa de preço",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "preco/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "FaixaPreco",
+              "Name": "FaixaPreco",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "DataFestiva",
+          "DisplayName": "Data festiva",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "ocasiao/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "DataFestiva",
+              "Name": "DataFestiva",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Experiencia",
+          "DisplayName": "Experiência",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "experiencia/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "Experiencia",
+              "Name": "Experiencia",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Embalagem",
+          "DisplayName": "Embalagem",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "embalagem/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "Embalagem",
+              "Name": "Embalagem",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Eco",
+          "DisplayName": "Eco friendly",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "eco/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "Eco",
+              "Name": "Eco",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Dieta",
+          "DisplayName": "Dieta",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "dieta/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "Dieta",
+              "Name": "Dieta",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HorarioRefeicao",
+          "DisplayName": "Horário de refeição",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "horario/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "HorarioRefeicao",
+              "Name": "HorarioRefeicao",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Comodidade",
+          "DisplayName": "Comodidade",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "AutoroutePart",
+              "Name": "AutoroutePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                },
+                "AutoroutePartSettings": {
+                  "AllowCustomPath": true,
+                  "Pattern": "comodidade/{{ ContentItem | display_text | slugify }}",
+                  "ShowHomepageOption": false,
+                  "ManageContainedItemRoutes": true
+                }
+              }
+            },
+            {
+              "PartName": "Comodidade",
+              "Name": "Comodidade",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Nivel",
+          "DisplayName": "Nível",
+          "Settings": {
+            "ContentTypeSettings": {
+              "Creatable": false,
+              "Listable": false,
+              "Draftable": true,
+              "Versionable": true,
+              "Securable": false
+            }
+          },
+          "ContentTypePartDefinitionRecords": [
+            {
+              "PartName": "TitlePart",
+              "Name": "TitlePart",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "PartName": "Nivel",
+              "Name": "Nivel",
+              "Settings": {
+                "ContentTypePartSettings": {
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "ContentParts": [
+        {
+          "Name": "Loja",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Endereco",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Endereço",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Opcional.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Bairro",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Bairro",
+                  "Position": "1"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000",
+                  "Unique": true,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Categorias",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Categorias",
+                  "Position": "2"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "FaixaPreco",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Faixa de preço",
+                  "Position": "3"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxpreco00000000000000000",
+                  "Unique": true,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "DatasFestivas",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Datas festivas e ocasiões",
+                  "Position": "4"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Experiencias",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Experiências",
+                  "Position": "5"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Embalagens",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Embalagens",
+                  "Position": "6"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxembala0000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Eco",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Eco friendly e sustentabilidade",
+                  "Position": "7"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxeco0000000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Dietas",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Dietas e restrições",
+                  "Position": "8"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Horarios",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Horários de refeição",
+                  "Position": "9"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxhorario000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Comodidades",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Comodidades",
+                  "Position": "10"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxcomodi0000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Nivel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Nível",
+                  "Position": "11"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxnivel00000000000000000",
+                  "Unique": true,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "NivelAposExpirar",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Nível após expirar",
+                  "Position": "12"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxnivel00000000000000000",
+                  "Unique": true,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "DateField",
+              "Name": "InicioNivel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Início do nível",
+                  "Position": "13"
+                }
+              }
+            },
+            {
+              "FieldName": "DateField",
+              "Name": "FimNivel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Fim do nível",
+                  "Position": "14"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "PlanoMensal",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Plano mensal",
+                  "Position": "15"
+                }
+              }
+            },
+            {
+              "FieldName": "DateField",
+              "Name": "InicioPlano",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Início do plano",
+                  "Position": "16"
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "Logo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Logo",
+                  "Position": "17"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": false
+                }
+              }
+            },
+            {
+              "FieldName": "MediaField",
+              "Name": "Fotos",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Fotos",
+                  "Position": "18"
+                },
+                "MediaFieldSettings": {
+                  "Multiple": true
+                }
+              }
+            },
+            {
+              "FieldName": "GeoPointField",
+              "Name": "Ponto",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Ponto no mapa",
+                  "Position": "19"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "AutorizaCitacao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Autoriza citação em post",
+                  "Position": "20"
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "PesoNivel",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Peso do nível (automático)",
+                  "Position": "21"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "EmDestaque",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Ocupa vaga de destaque (automático)",
+                  "Position": "22"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Horario",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Segunda",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Segunda",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: 11:00-23:00. Vazio se fechado.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Terca",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Terça",
+                  "Position": "1"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: 11:00-23:00. Vazio se fechado.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Quarta",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Quarta",
+                  "Position": "2"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: 11:00-23:00. Vazio se fechado.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Quinta",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Quinta",
+                  "Position": "3"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: 11:00-23:00. Vazio se fechado.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Sexta",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Sexta",
+                  "Position": "4"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: 11:00-23:00. Vazio se fechado.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Sabado",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Sábado",
+                  "Position": "5"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: 11:00-23:00. Vazio se fechado.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Domingo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Domingo",
+                  "Position": "6"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: 11:00-23:00. Vazio se fechado.",
+                  "Required": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "CanalDePedido",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Tipo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Tipo",
+                  "Position": "0"
+                },
+                "TextFieldSettings": {
+                  "Hint": "site, whatsapp, telefone, ifood, 99food, keeta ou outro.",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Url",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "URL ou número",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "TextoBotao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Texto do botão",
+                  "Position": "2"
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "Ordem",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Ordem",
+                  "Position": "3"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "Ativo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Ativo",
+                  "Position": "4"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "Principal",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Principal",
+                  "Position": "5"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "BlogPost",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Bairro",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Bairro",
+                  "Position": "0"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000",
+                  "Unique": true,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Categorias",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Categorias",
+                  "Position": "1"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "FaixaPreco",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Faixa de preço",
+                  "Position": "2"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxpreco00000000000000000",
+                  "Unique": true,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "DatasFestivas",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Datas festivas",
+                  "Position": "3"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Experiencias",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Experiências",
+                  "Position": "4"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Embalagens",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Embalagens",
+                  "Position": "5"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxembala0000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Eco",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Eco friendly",
+                  "Position": "6"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxeco0000000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Dietas",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Dietas",
+                  "Position": "7"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Horarios",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Horários",
+                  "Position": "8"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxhorario000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TaxonomyField",
+              "Name": "Comodidades",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Comodidades",
+                  "Position": "9"
+                },
+                "TaxonomyFieldSettings": {
+                  "TaxonomyContentItemId": "vttxcomodi0000000000000000",
+                  "Unique": false,
+                  "LeavesOnly": false,
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Pilar",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Pilar",
+                  "Position": "10",
+                  "Editor": "PredefinedList"
+                },
+                "TextFieldPredefinedListEditorSettings": {
+                  "Options": [
+                    {
+                      "name": "Onde comer",
+                      "value": "Onde comer"
+                    },
+                    {
+                      "name": "Guia",
+                      "value": "Guia"
+                    },
+                    {
+                      "name": "Lojas da vitrine",
+                      "value": "Lojas da vitrine"
+                    },
+                    {
+                      "name": "Datas e ocasiões",
+                      "value": "Datas e ocasiões"
+                    }
+                  ],
+                  "Editor": 1,
+                  "DefaultValue": "Onde comer"
+                }
+              }
+            },
+            {
+              "FieldName": "DateField",
+              "Name": "DataAtualizacao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Data de atualização",
+                  "Position": "11"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Codigo",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Código do post",
+                  "Position": "12"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Ex.: p01",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Campanha",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Campanha UTM",
+                  "Position": "13"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Padrão blog_m1",
+                  "Required": false
+                }
+              }
+            },
+            {
+              "FieldName": "ContentPickerField",
+              "Name": "Menciona",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Lojas citadas",
+                  "Position": "14"
+                },
+                "ContentPickerFieldSettings": {
+                  "Multiple": true,
+                  "DisplayedContentTypes": [
+                    "Loja"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Pergunta",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Pergunta",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Pergunta",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "Resposta",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Resposta",
+                  "Position": "1",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Nivel",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "NumericField",
+              "Name": "Peso",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Peso na listagem",
+                  "Position": "0"
+                }
+              }
+            },
+            {
+              "FieldName": "BooleanField",
+              "Name": "VagaDestaque",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Ocupa vaga de destaque",
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Bairro",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "TetoDestaque",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Teto de destaques",
+                  "Position": "1"
+                }
+              }
+            },
+            {
+              "FieldName": "GeoPointField",
+              "Name": "Ponto",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Centro do bairro",
+                  "Position": "2"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Categoria",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            },
+            {
+              "FieldName": "NumericField",
+              "Name": "TetoDestaque",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Teto de destaques",
+                  "Position": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "FaixaPreco",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "DataFestiva",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Experiencia",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Embalagem",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Eco",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Dieta",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "HorarioRefeicao",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Comodidade",
+          "ContentPartFieldDefinitionRecords": [
+            {
+              "FieldName": "TextField",
+              "Name": "Descricao",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Descrição",
+                  "Position": "0",
+                  "Editor": "TextArea"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "queries",
+      "Queries": [
+        {
+          "Source": "Sql",
+          "Name": "LojasPorTermo",
+          "ReturnContentItems": true,
+          "Schema": "{\"type\":\"ContentItem\"}",
+          "Template": "SELECT c.DocumentId FROM ContentItemIndex c INNER JOIN TaxonomyIndex t ON t.DocumentId = c.DocumentId WHERE t.TermContentItemId = @termId AND c.ContentType = 'Loja' AND c.Published = 1 AND c.Latest = 1 AND t.Published = 1 ORDER BY c.DisplayText LIMIT @limit:60"
+        },
+        {
+          "Source": "Sql",
+          "Name": "LojasPublicadas",
+          "ReturnContentItems": true,
+          "Schema": "{\"type\":\"ContentItem\"}",
+          "Template": "SELECT DocumentId FROM ContentItemIndex WHERE ContentType = 'Loja' AND Published = 1 AND Latest = 1 ORDER BY DisplayText LIMIT @limit:24"
+        },
+        {
+          "Source": "Sql",
+          "Name": "PostsRecentes",
+          "ReturnContentItems": true,
+          "Schema": "{\"type\":\"ContentItem\"}",
+          "Template": "SELECT DocumentId FROM ContentItemIndex WHERE ContentType = 'BlogPost' AND Published = 1 AND Latest = 1 ORDER BY PublishedUtc DESC LIMIT @limit:20"
+        },
+        {
+          "Source": "Lucene",
+          "Name": "BuscaLojas",
+          "ReturnContentItems": true,
+          "Schema": "{\"type\":\"ContentItem\"}",
+          "Properties": {
+            "LuceneQueryMetadata": {
+              "Index": "Lojas",
+              "Template": "{\n  \"query\": {\"query_string\": {\"default_field\": \"Content.ContentItem.FullText\", \"query\": \"{{ q }}\"}},\n  \"size\": 30\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CreateOrUpdateIndexProfile",
+      "indexes": [
+        {
+          "IndexName": "Lojas",
+          "ProviderName": "Lucene",
+          "Type": "Content",
+          "Name": "Lojas",
+          "IndexLatest": false,
+          "Culture": "any",
+          "IndexedContentTypes": [
+            "Loja"
+          ],
+          "Properties": {
+            "LuceneIndexMetadata": {
+              "StoreSourceData": false,
+              "AnalyzerName": "standardanalyzer"
+            },
+            "ContentIndexMetadata": {
+              "IndexLatest": false,
+              "IndexedContentTypes": [
+                "Loja"
+              ],
+              "Culture": "any"
+            },
+            "LuceneIndexDefaultQueryMetadata": {
+              "DefaultVersion": "LUCENE_30",
+              "QueryAnalyzerName": "standardanalyzer",
+              "AllowLuceneQueries": false,
+              "DefaultSearchFields": [
+                "Content.ContentItem.FullText"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Roles",
+      "Roles": [
+        {
+          "Name": "Anonymous",
+          "Description": "Visitante",
+          "PermissionBehavior": "Replace",
+          "Permissions": [
+            "ViewContent",
+            "QueryLuceneLojasIndex"
+          ]
+        },
+        {
+          "Name": "Authenticated",
+          "Description": "Autenticado",
+          "PermissionBehavior": "Replace",
+          "Permissions": [
+            "ViewContent",
+            "QueryLuceneLojasIndex"
+          ]
+        },
+        {
+          "Name": "Lojista",
+          "Description": "Edita a própria loja, sem publicar.",
+          "PermissionBehavior": "Replace",
+          "Permissions": [
+            "AccessAdminPanel",
+            "ViewContent",
+            "EditOwn_Loja",
+            "PreviewOwn_Loja",
+            "DeleteOwn_Loja",
+            "ListContent_Loja",
+            "ManageOwnMediaContent"
+          ]
+        },
+        {
+          "Name": "Moderador",
+          "Description": "Publica lojas e edita atributos.",
+          "PermissionBehavior": "Replace",
+          "Permissions": [
+            "AccessAdminPanel",
+            "ViewContent",
+            "View_Loja",
+            "Edit_Loja",
+            "Publish_Loja",
+            "Delete_Loja",
+            "Preview_Loja",
+            "ListContent_Loja",
+            "Edit_BlogPost",
+            "Publish_BlogPost",
+            "Delete_BlogPost",
+            "Preview_BlogPost",
+            "ListContent_BlogPost",
+            "ManageMediaContent",
+            "ManageTaxonomy",
+            "ViewAuditTrail",
+            "ManageVitrineMetrics"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WorkflowType",
+      "data": [
+        {
+          "WorkflowTypeId": "vtflowmail00000000000000",
+          "Name": "Vitrine - avisar moderador",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "LockTimeout": 0,
+          "LockExpiration": 0,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "vtcreated000000000000000",
+              "Name": "ContentCreatedEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "ContentTypeFilter": [
+                  "Loja"
+                ]
+              }
+            },
+            {
+              "ActivityId": "vtupdated000000000000000",
+              "Name": "ContentUpdatedEvent",
+              "X": 0,
+              "Y": 180,
+              "IsStart": true,
+              "Properties": {
+                "ContentTypeFilter": [
+                  "Loja"
+                ]
+              }
+            },
+            {
+              "ActivityId": "vtmailcreated000000000000",
+              "Name": "EmailTask",
+              "X": 400,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "Recipients": {
+                  "Expression": "moderador@example.com"
+                },
+                "Cc": {
+                  "Expression": ""
+                },
+                "Bcc": {
+                  "Expression": ""
+                },
+                "Author": {
+                  "Expression": ""
+                },
+                "Sender": {
+                  "Expression": ""
+                },
+                "ReplyTo": {
+                  "Expression": ""
+                },
+                "Subject": {
+                  "Expression": "Loja na vitrine: {{ Workflow.Input.ContentItem.DisplayText }}"
+                },
+                "BodyFormat": 0,
+                "TextBody": {
+                  "Expression": "Loja criada ou atualizada: {{ Workflow.Input.ContentItem.DisplayText }}. Se o SMTP estiver desligado, o fluxo só registra o erro."
+                },
+                "HtmlBody": {
+                  "Expression": ""
+                }
+              }
+            },
+            {
+              "ActivityId": "vtmailupdated000000000000",
+              "Name": "EmailTask",
+              "X": 400,
+              "Y": 180,
+              "IsStart": false,
+              "Properties": {
+                "Recipients": {
+                  "Expression": "moderador@example.com"
+                },
+                "Cc": {
+                  "Expression": ""
+                },
+                "Bcc": {
+                  "Expression": ""
+                },
+                "Author": {
+                  "Expression": ""
+                },
+                "Sender": {
+                  "Expression": ""
+                },
+                "ReplyTo": {
+                  "Expression": ""
+                },
+                "Subject": {
+                  "Expression": "Loja na vitrine: {{ Workflow.Input.ContentItem.DisplayText }}"
+                },
+                "BodyFormat": 0,
+                "TextBody": {
+                  "Expression": "Loja criada ou atualizada: {{ Workflow.Input.ContentItem.DisplayText }}. Se o SMTP estiver desligado, o fluxo só registra o erro."
+                },
+                "HtmlBody": {
+                  "Expression": ""
+                }
+              }
+            },
+            {
+              "ActivityId": "vtmaillog0000000000000000",
+              "Name": "LogTask",
+              "X": 700,
+              "Y": 80,
+              "IsStart": false,
+              "Properties": {
+                "LogLevel": 4,
+                "Text": {
+                  "Expression": "Vitrine: e-mail ao moderador não saiu. Placeholder: moderador@example.com."
+                }
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "SourceActivityId": "vtcreated000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "vtmailcreated000000000000"
+            },
+            {
+              "SourceActivityId": "vtupdated000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "vtmailupdated000000000000"
+            },
+            {
+              "SourceActivityId": "vtmailcreated000000000000",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "vtmaillog0000000000000000"
+            },
+            {
+              "SourceActivityId": "vtmailupdated000000000000",
+              "SourceOutcomeName": "Failed",
+              "DestinationActivityId": "vtmaillog0000000000000000"
+            }
+          ]
+        },
+        {
+          "WorkflowTypeId": "vtflowexpira000000000000",
+          "Name": "Vitrine - expirar nível",
+          "IsEnabled": true,
+          "IsSingleton": true,
+          "LockTimeout": 0,
+          "LockExpiration": 0,
+          "DeleteFinishedWorkflows": false,
+          "Activities": [
+            {
+              "ActivityId": "vttimer0000000000000000",
+              "Name": "TimerEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {
+                "CronExpression": "20 * * * *",
+                "UseLocalTime": true
+              }
+            },
+            {
+              "ActivityId": "vtexpira000000000000000",
+              "Name": "ExpirarNivelTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {}
+            },
+            {
+              "ActivityId": "vtlogexp000000000000000",
+              "Name": "LogTask",
+              "X": 600,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "LogLevel": 2,
+                "Text": {
+                  "Expression": "Vitrine: níveis expirados atualizados."
+                }
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "SourceActivityId": "vttimer0000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "vtexpira000000000000000"
+            },
+            {
+              "SourceActivityId": "vtexpira000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "vtlogexp000000000000000"
+            }
+          ]
+        },
+        {
+          "WorkflowTypeId": "vtflowlojista00000000000",
+          "Name": "Vitrine - papel Lojista no cadastro",
+          "IsEnabled": true,
+          "IsSingleton": false,
+          "LockTimeout": 0,
+          "LockExpiration": 0,
+          "DeleteFinishedWorkflows": true,
+          "Activities": [
+            {
+              "ActivityId": "vtuser000000000000000000",
+              "Name": "UserCreatedEvent",
+              "X": 0,
+              "Y": 0,
+              "IsStart": true,
+              "Properties": {}
+            },
+            {
+              "ActivityId": "vtrole000000000000000000",
+              "Name": "AssignUserRoleTask",
+              "X": 300,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "UserName": {
+                  "Expression": "{{ Workflow.Input.User.UserName }}"
+                },
+                "RoleName": {
+                  "Expression": "Lojista"
+                }
+              }
+            }
+          ],
+          "Transitions": [
+            {
+              "SourceActivityId": "vtuser000000000000000000",
+              "SourceOutcomeName": "Done",
+              "DestinationActivityId": "vtrole000000000000000000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "data": [
+        {
+          "ContentItemId": "vttxbairro0000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Bairros",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Bairros"
+          },
+          "AliasPart": {
+            "Alias": "bairros"
+          },
+          "AutoroutePart": {
+            "Path": "bairros",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Bairro",
+            "Terms": [
+              {
+                "ContentItemId": "vtbcopacaba000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Copacabana",
+                "TitlePart": {
+                  "Title": "Copacabana"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/copacabana",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Copacabana."
+                  },
+                  "TetoDestaque": {
+                    "Value": 1
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9711,
+                    "Longitude": -43.1868
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbipanema0000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Ipanema",
+                "TitlePart": {
+                  "Title": "Ipanema"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/ipanema",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Ipanema."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9838,
+                    "Longitude": -43.2048
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbleblon00000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Leblon",
+                "TitlePart": {
+                  "Title": "Leblon"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/leblon",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Leblon."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9844,
+                    "Longitude": -43.2236
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbbotafogo000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Botafogo",
+                "TitlePart": {
+                  "Title": "Botafogo"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/botafogo",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Botafogo."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9511,
+                    "Longitude": -43.1842
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbflamengo000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Flamengo",
+                "TitlePart": {
+                  "Title": "Flamengo"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/flamengo",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Flamengo."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9296,
+                    "Longitude": -43.1762
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbtijuca00000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Tijuca",
+                "TitlePart": {
+                  "Title": "Tijuca"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/tijuca",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Tijuca."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9253,
+                    "Longitude": -43.2362
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbcentro00000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Centro",
+                "TitlePart": {
+                  "Title": "Centro"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/centro",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Centro."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9035,
+                    "Longitude": -43.1765
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtblapa0000000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Lapa",
+                "TitlePart": {
+                  "Title": "Lapa"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/lapa",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Lapa."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9133,
+                    "Longitude": -43.18
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbbarra000000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Barra da Tijuca",
+                "TitlePart": {
+                  "Title": "Barra da Tijuca"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/barra",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Barra da Tijuca."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -23.0004,
+                    "Longitude": -43.3654
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtbmeier000000000000000000",
+                "ContentType": "Bairro",
+                "DisplayText": "Méier",
+                "TitlePart": {
+                  "Title": "Méier"
+                },
+                "AutoroutePart": {
+                  "Path": "bairro/meier",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxbairro0000000000000000"
+                },
+                "Bairro": {
+                  "Descricao": {
+                    "Text": "Lojas que informaram Méier."
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  },
+                  "Ponto": {
+                    "Latitude": -22.9022,
+                    "Longitude": -43.2781
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxcategoria0000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Categorias",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Categorias"
+          },
+          "AliasPart": {
+            "Alias": "categorias"
+          },
+          "AutoroutePart": {
+            "Path": "categorias",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Categoria",
+            "Terms": [
+              {
+                "ContentItemId": "vtcpizza000000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Pizza",
+                "TitlePart": {
+                  "Title": "Pizza"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/pizza",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Pizza"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcjapones0000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Japonês",
+                "TitlePart": {
+                  "Title": "Japonês"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/japones",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Japonês"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtchamburgu000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Hambúrguer",
+                "TitlePart": {
+                  "Title": "Hambúrguer"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/hamburguer",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Hambúrguer"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcmarmita0000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Marmita",
+                "TitlePart": {
+                  "Title": "Marmita"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/marmita",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Marmita"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcacai-e-d000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Açaí e doces",
+                "TitlePart": {
+                  "Title": "Açaí e doces"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/acai-e-doces",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Açaí e doces"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcpadaria0000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Padaria",
+                "TitlePart": {
+                  "Title": "Padaria"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/padaria",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Padaria"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcarabe000000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Árabe",
+                "TitlePart": {
+                  "Title": "Árabe"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/arabe",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Árabe"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcbrasilei000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Brasileira",
+                "TitlePart": {
+                  "Title": "Brasileira"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/brasileira",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Brasileira"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcsaudavel000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Saudável",
+                "TitlePart": {
+                  "Title": "Saudável"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/saudavel",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Saudável"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtclanches0000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Lanches",
+                "TitlePart": {
+                  "Title": "Lanches"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/lanches",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Lanches"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtccafeteri000000000000000",
+                "ContentType": "Categoria",
+                "DisplayText": "Cafeteria",
+                "TitlePart": {
+                  "Title": "Cafeteria"
+                },
+                "AutoroutePart": {
+                  "Path": "categoria/cafeteria",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcategoria0000000000000"
+                },
+                "Categoria": {
+                  "Descricao": {
+                    "Text": "Cafeteria"
+                  },
+                  "TetoDestaque": {
+                    "Value": 3
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxpreco00000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "FaixaPreco",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "FaixaPreco"
+          },
+          "AliasPart": {
+            "Alias": "preco"
+          },
+          "AutoroutePart": {
+            "Path": "precos",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "FaixaPreco",
+            "Terms": [
+              {
+                "ContentItemId": "vtprecate-3000000000000000",
+                "ContentType": "FaixaPreco",
+                "DisplayText": "R$ (até R$30 por pessoa)",
+                "TitlePart": {
+                  "Title": "R$ (até R$30 por pessoa)"
+                },
+                "AutoroutePart": {
+                  "Path": "preco/ate-30",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxpreco00000000000000000"
+                },
+                "FaixaPreco": {
+                  "Descricao": {
+                    "Text": "R$ (até R$30 por pessoa)"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtprec30-a-600000000000000",
+                "ContentType": "FaixaPreco",
+                "DisplayText": "R$$ (R$30–R$60)",
+                "TitlePart": {
+                  "Title": "R$$ (R$30–R$60)"
+                },
+                "AutoroutePart": {
+                  "Path": "preco/30-a-60",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxpreco00000000000000000"
+                },
+                "FaixaPreco": {
+                  "Descricao": {
+                    "Text": "R$$ (R$30–R$60)"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtprecacima-de-60000000000",
+                "ContentType": "FaixaPreco",
+                "DisplayText": "R$$$ (acima de R$60)",
+                "TitlePart": {
+                  "Title": "R$$$ (acima de R$60)"
+                },
+                "AutoroutePart": {
+                  "Path": "preco/acima-de-60",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxpreco00000000000000000"
+                },
+                "FaixaPreco": {
+                  "Descricao": {
+                    "Text": "R$$$ (acima de R$60)"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxocasiao000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "DataFestiva",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "DataFestiva"
+          },
+          "AliasPart": {
+            "Alias": "ocasiao"
+          },
+          "AutoroutePart": {
+            "Path": "ocasiaos",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "DataFestiva",
+            "Terms": [
+              {
+                "ContentItemId": "vtocasnatal000000000000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Natal",
+                "TitlePart": {
+                  "Title": "Natal"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/natal",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Natal"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocasano-novo000000000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Ano-Novo",
+                "TitlePart": {
+                  "Title": "Ano-Novo"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/ano-novo",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Ano-Novo"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocascarnaval000000000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Carnaval",
+                "TitlePart": {
+                  "Title": "Carnaval"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/carnaval",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Carnaval"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocaspascoa00000000000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Páscoa",
+                "TitlePart": {
+                  "Title": "Páscoa"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/pascoa",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Páscoa"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocasdia-das-maes00000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Dia das Mães",
+                "TitlePart": {
+                  "Title": "Dia das Mães"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/dia-das-maes",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Dia das Mães"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocasdia-dos-namorados000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Dia dos Namorados",
+                "TitlePart": {
+                  "Title": "Dia dos Namorados"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/dia-dos-namorados",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Dia dos Namorados"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocasfesta-junina00000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Festa Junina",
+                "TitlePart": {
+                  "Title": "Festa Junina"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/festa-junina",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Festa Junina"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocasdia-de-jogo000000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Dia de jogo",
+                "TitlePart": {
+                  "Title": "Dia de jogo"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/dia-de-jogo",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Dia de jogo"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtocasaniversario000000000",
+                "ContentType": "DataFestiva",
+                "DisplayText": "Aniversário",
+                "TitlePart": {
+                  "Title": "Aniversário"
+                },
+                "AutoroutePart": {
+                  "Path": "ocasiao/aniversario",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxocasiao000000000000000"
+                },
+                "DataFestiva": {
+                  "Descricao": {
+                    "Text": "Aniversário"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxexperi0000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Experiencia",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Experiencia"
+          },
+          "AliasPart": {
+            "Alias": "experiencia"
+          },
+          "AutoroutePart": {
+            "Path": "experiencias",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Experiencia",
+            "Terms": [
+              {
+                "ContentItemId": "vtexpea-dois00000000000000",
+                "ContentType": "Experiencia",
+                "DisplayText": "A dois",
+                "TitlePart": {
+                  "Title": "A dois"
+                },
+                "AutoroutePart": {
+                  "Path": "experiencia/a-dois",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000"
+                },
+                "Experiencia": {
+                  "Descricao": {
+                    "Text": "A dois"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtexpefamilia0000000000000",
+                "ContentType": "Experiencia",
+                "DisplayText": "Família",
+                "TitlePart": {
+                  "Title": "Família"
+                },
+                "AutoroutePart": {
+                  "Path": "experiencia/familia",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000"
+                },
+                "Experiencia": {
+                  "Descricao": {
+                    "Text": "Família"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtexpekids0000000000000000",
+                "ContentType": "Experiencia",
+                "DisplayText": "Kids",
+                "TitlePart": {
+                  "Title": "Kids"
+                },
+                "AutoroutePart": {
+                  "Path": "experiencia/kids",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000"
+                },
+                "Experiencia": {
+                  "Descricao": {
+                    "Text": "Kids"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtexpehappy-hour0000000000",
+                "ContentType": "Experiencia",
+                "DisplayText": "Happy hour",
+                "TitlePart": {
+                  "Title": "Happy hour"
+                },
+                "AutoroutePart": {
+                  "Path": "experiencia/happy-hour",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000"
+                },
+                "Experiencia": {
+                  "Descricao": {
+                    "Text": "Happy hour"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtexpealmoco-de-trabalho00",
+                "ContentType": "Experiencia",
+                "DisplayText": "Almoço de trabalho",
+                "TitlePart": {
+                  "Title": "Almoço de trabalho"
+                },
+                "AutoroutePart": {
+                  "Path": "experiencia/almoco-de-trabalho",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000"
+                },
+                "Experiencia": {
+                  "Descricao": {
+                    "Text": "Almoço de trabalho"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtexpemaratona000000000000",
+                "ContentType": "Experiencia",
+                "DisplayText": "Maratona de série",
+                "TitlePart": {
+                  "Title": "Maratona de série"
+                },
+                "AutoroutePart": {
+                  "Path": "experiencia/maratona",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000"
+                },
+                "Experiencia": {
+                  "Descricao": {
+                    "Text": "Maratona de série"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtexpede-madrugada00000000",
+                "ContentType": "Experiencia",
+                "DisplayText": "Madrugada",
+                "TitlePart": {
+                  "Title": "Madrugada"
+                },
+                "AutoroutePart": {
+                  "Path": "experiencia/de-madrugada",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxexperi0000000000000000"
+                },
+                "Experiencia": {
+                  "Descricao": {
+                    "Text": "Madrugada"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxembala0000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Embalagem",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Embalagem"
+          },
+          "AliasPart": {
+            "Alias": "embalagem"
+          },
+          "AutoroutePart": {
+            "Path": "embalagems",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Embalagem",
+            "Terms": [
+              {
+                "ContentItemId": "vtembapara-presente0000000",
+                "ContentType": "Embalagem",
+                "DisplayText": "Para presente",
+                "TitlePart": {
+                  "Title": "Para presente"
+                },
+                "AutoroutePart": {
+                  "Path": "embalagem/para-presente",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxembala0000000000000000"
+                },
+                "Embalagem": {
+                  "Descricao": {
+                    "Text": "Para presente"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtembaretornavel0000000000",
+                "ContentType": "Embalagem",
+                "DisplayText": "Retornável",
+                "TitlePart": {
+                  "Title": "Retornável"
+                },
+                "AutoroutePart": {
+                  "Path": "embalagem/retornavel",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxembala0000000000000000"
+                },
+                "Embalagem": {
+                  "Descricao": {
+                    "Text": "Retornável"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtembacompostavel000000000",
+                "ContentType": "Embalagem",
+                "DisplayText": "Compostável/biodegradável",
+                "TitlePart": {
+                  "Title": "Compostável/biodegradável"
+                },
+                "AutoroutePart": {
+                  "Path": "embalagem/compostavel",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxembala0000000000000000"
+                },
+                "Embalagem": {
+                  "Descricao": {
+                    "Text": "Compostável/biodegradável"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtembasem-plastico00000000",
+                "ContentType": "Embalagem",
+                "DisplayText": "Sem plástico",
+                "TitlePart": {
+                  "Title": "Sem plástico"
+                },
+                "AutoroutePart": {
+                  "Path": "embalagem/sem-plastico",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxembala0000000000000000"
+                },
+                "Embalagem": {
+                  "Descricao": {
+                    "Text": "Sem plástico"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtembakit-festa00000000000",
+                "ContentType": "Embalagem",
+                "DisplayText": "Kit para festa",
+                "TitlePart": {
+                  "Title": "Kit para festa"
+                },
+                "AutoroutePart": {
+                  "Path": "embalagem/kit-festa",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxembala0000000000000000"
+                },
+                "Embalagem": {
+                  "Descricao": {
+                    "Text": "Kit para festa"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxeco0000000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Eco",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Eco"
+          },
+          "AliasPart": {
+            "Alias": "eco"
+          },
+          "AutoroutePart": {
+            "Path": "ecos",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Eco",
+            "Terms": [
+              {
+                "ContentItemId": "vtecolocais000000000000000",
+                "ContentType": "Eco",
+                "DisplayText": "Ingredientes locais",
+                "TitlePart": {
+                  "Title": "Ingredientes locais"
+                },
+                "AutoroutePart": {
+                  "Path": "eco/locais",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxeco0000000000000000000"
+                },
+                "Eco": {
+                  "Descricao": {
+                    "Text": "Ingredientes locais"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtecoorganicos000000000000",
+                "ContentType": "Eco",
+                "DisplayText": "Orgânicos",
+                "TitlePart": {
+                  "Title": "Orgânicos"
+                },
+                "AutoroutePart": {
+                  "Path": "eco/organicos",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxeco0000000000000000000"
+                },
+                "Eco": {
+                  "Descricao": {
+                    "Text": "Orgânicos"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtecoreduz-desperdicio0000",
+                "ContentType": "Eco",
+                "DisplayText": "Reduz desperdício",
+                "TitlePart": {
+                  "Title": "Reduz desperdício"
+                },
+                "AutoroutePart": {
+                  "Path": "eco/reduz-desperdicio",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxeco0000000000000000000"
+                },
+                "Eco": {
+                  "Descricao": {
+                    "Text": "Reduz desperdício"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtecoentrega-de-bike000000",
+                "ContentType": "Eco",
+                "DisplayText": "Entrega de bike",
+                "TitlePart": {
+                  "Title": "Entrega de bike"
+                },
+                "AutoroutePart": {
+                  "Path": "eco/entrega-de-bike",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxeco0000000000000000000"
+                },
+                "Eco": {
+                  "Descricao": {
+                    "Text": "Entrega de bike"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxdieta00000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Dieta",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Dieta"
+          },
+          "AliasPart": {
+            "Alias": "dieta"
+          },
+          "AutoroutePart": {
+            "Path": "dietas",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Dieta",
+            "Terms": [
+              {
+                "ContentItemId": "vtdietvegano00000000000000",
+                "ContentType": "Dieta",
+                "DisplayText": "Vegano",
+                "TitlePart": {
+                  "Title": "Vegano"
+                },
+                "AutoroutePart": {
+                  "Path": "dieta/vegano",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000"
+                },
+                "Dieta": {
+                  "Descricao": {
+                    "Text": "Vegano"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtdietvegetariano000000000",
+                "ContentType": "Dieta",
+                "DisplayText": "Vegetariano",
+                "TitlePart": {
+                  "Title": "Vegetariano"
+                },
+                "AutoroutePart": {
+                  "Path": "dieta/vegetariano",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000"
+                },
+                "Dieta": {
+                  "Descricao": {
+                    "Text": "Vegetariano"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtdietsem-gluten0000000000",
+                "ContentType": "Dieta",
+                "DisplayText": "Sem glúten",
+                "TitlePart": {
+                  "Title": "Sem glúten"
+                },
+                "AutoroutePart": {
+                  "Path": "dieta/sem-gluten",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000"
+                },
+                "Dieta": {
+                  "Descricao": {
+                    "Text": "Sem glúten"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtdietsem-lactose000000000",
+                "ContentType": "Dieta",
+                "DisplayText": "Sem lactose",
+                "TitlePart": {
+                  "Title": "Sem lactose"
+                },
+                "AutoroutePart": {
+                  "Path": "dieta/sem-lactose",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000"
+                },
+                "Dieta": {
+                  "Descricao": {
+                    "Text": "Sem lactose"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtdietlow-carb000000000000",
+                "ContentType": "Dieta",
+                "DisplayText": "Low carb",
+                "TitlePart": {
+                  "Title": "Low carb"
+                },
+                "AutoroutePart": {
+                  "Path": "dieta/low-carb",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000"
+                },
+                "Dieta": {
+                  "Descricao": {
+                    "Text": "Low carb"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtdiethalal-kosher00000000",
+                "ContentType": "Dieta",
+                "DisplayText": "Halal/kosher",
+                "TitlePart": {
+                  "Title": "Halal/kosher"
+                },
+                "AutoroutePart": {
+                  "Path": "dieta/halal-kosher",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxdieta00000000000000000"
+                },
+                "Dieta": {
+                  "Descricao": {
+                    "Text": "Halal/kosher"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxhorario000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "HorarioRefeicao",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "HorarioRefeicao"
+          },
+          "AliasPart": {
+            "Alias": "horario"
+          },
+          "AutoroutePart": {
+            "Path": "horarios",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "HorarioRefeicao",
+            "Terms": [
+              {
+                "ContentItemId": "vthoracafe0000000000000000",
+                "ContentType": "HorarioRefeicao",
+                "DisplayText": "Café da manhã",
+                "TitlePart": {
+                  "Title": "Café da manhã"
+                },
+                "AutoroutePart": {
+                  "Path": "horario/cafe",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxhorario000000000000000"
+                },
+                "HorarioRefeicao": {
+                  "Descricao": {
+                    "Text": "Café da manhã"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vthoraalmoco00000000000000",
+                "ContentType": "HorarioRefeicao",
+                "DisplayText": "Almoço",
+                "TitlePart": {
+                  "Title": "Almoço"
+                },
+                "AutoroutePart": {
+                  "Path": "horario/almoco",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxhorario000000000000000"
+                },
+                "HorarioRefeicao": {
+                  "Descricao": {
+                    "Text": "Almoço"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vthoratarde000000000000000",
+                "ContentType": "HorarioRefeicao",
+                "DisplayText": "Tarde",
+                "TitlePart": {
+                  "Title": "Tarde"
+                },
+                "AutoroutePart": {
+                  "Path": "horario/tarde",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxhorario000000000000000"
+                },
+                "HorarioRefeicao": {
+                  "Descricao": {
+                    "Text": "Tarde"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vthorajantar00000000000000",
+                "ContentType": "HorarioRefeicao",
+                "DisplayText": "Jantar",
+                "TitlePart": {
+                  "Title": "Jantar"
+                },
+                "AutoroutePart": {
+                  "Path": "horario/jantar",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxhorario000000000000000"
+                },
+                "HorarioRefeicao": {
+                  "Descricao": {
+                    "Text": "Jantar"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vthoramadrugada00000000000",
+                "ContentType": "HorarioRefeicao",
+                "DisplayText": "Madrugada",
+                "TitlePart": {
+                  "Title": "Madrugada"
+                },
+                "AutoroutePart": {
+                  "Path": "horario/madrugada",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxhorario000000000000000"
+                },
+                "HorarioRefeicao": {
+                  "Descricao": {
+                    "Text": "Madrugada"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxcomodi0000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Comodidade",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Comodidade"
+          },
+          "AliasPart": {
+            "Alias": "comodidade"
+          },
+          "AutoroutePart": {
+            "Path": "comodidades",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Comodidade",
+            "Terms": [
+              {
+                "ContentItemId": "vtcomoretirada000000000000",
+                "ContentType": "Comodidade",
+                "DisplayText": "Retirada no local",
+                "TitlePart": {
+                  "Title": "Retirada no local"
+                },
+                "AutoroutePart": {
+                  "Path": "comodidade/retirada",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcomodi0000000000000000"
+                },
+                "Comodidade": {
+                  "Descricao": {
+                    "Text": "Retirada no local"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcomoagendamento000000000",
+                "ContentType": "Comodidade",
+                "DisplayText": "Agendamento de pedido",
+                "TitlePart": {
+                  "Title": "Agendamento de pedido"
+                },
+                "AutoroutePart": {
+                  "Path": "comodidade/agendamento",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcomodi0000000000000000"
+                },
+                "Comodidade": {
+                  "Descricao": {
+                    "Text": "Agendamento de pedido"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcomoempresas000000000000",
+                "ContentType": "Comodidade",
+                "DisplayText": "Pedido para empresas",
+                "TitlePart": {
+                  "Title": "Pedido para empresas"
+                },
+                "AutoroutePart": {
+                  "Path": "comodidade/empresas",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcomodi0000000000000000"
+                },
+                "Comodidade": {
+                  "Descricao": {
+                    "Text": "Pedido para empresas"
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtcomoencomenda00000000000",
+                "ContentType": "Comodidade",
+                "DisplayText": "Encomenda",
+                "TitlePart": {
+                  "Title": "Encomenda"
+                },
+                "AutoroutePart": {
+                  "Path": "comodidade/encomenda",
+                  "Absolute": true
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxcomodi0000000000000000"
+                },
+                "Comodidade": {
+                  "Descricao": {
+                    "Text": "Encomenda"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "ContentItemId": "vttxnivel00000000000000000",
+          "ContentType": "Taxonomy",
+          "DisplayText": "Nível",
+          "Owner": "[js: parameters('AdminUserId')]",
+          "Author": "[js: parameters('AdminUsername')]",
+          "Latest": true,
+          "Published": true,
+          "TitlePart": {
+            "Title": "Nível"
+          },
+          "AliasPart": {
+            "Alias": "nivel"
+          },
+          "AutoroutePart": {
+            "Path": "niveis",
+            "RouteContainedItems": true,
+            "Absolute": true
+          },
+          "TaxonomyPart": {
+            "TermContentType": "Nivel",
+            "Terms": [
+              {
+                "ContentItemId": "vtnivelgratis0000000000000",
+                "ContentType": "Nivel",
+                "DisplayText": "Grátis",
+                "TitlePart": {
+                  "Title": "Grátis"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxnivel00000000000000000"
+                },
+                "Nivel": {
+                  "Peso": {
+                    "Value": 10
+                  },
+                  "VagaDestaque": {
+                    "Value": false
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtnivelfunda00000000000000",
+                "ContentType": "Nivel",
+                "DisplayText": "Fundadora",
+                "TitlePart": {
+                  "Title": "Fundadora"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxnivel00000000000000000"
+                },
+                "Nivel": {
+                  "Peso": {
+                    "Value": 20
+                  },
+                  "VagaDestaque": {
+                    "Value": false
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtniveldesta00000000000000",
+                "ContentType": "Nivel",
+                "DisplayText": "Destaque",
+                "TitlePart": {
+                  "Title": "Destaque"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxnivel00000000000000000"
+                },
+                "Nivel": {
+                  "Peso": {
+                    "Value": 30
+                  },
+                  "VagaDestaque": {
+                    "Value": true
+                  }
+                }
+              },
+              {
+                "ContentItemId": "vtnivelselo000000000000000",
+                "ContentType": "Nivel",
+                "DisplayText": "Destaque com selo",
+                "TitlePart": {
+                  "Title": "Destaque com selo"
+                },
+                "TermPart": {
+                  "TaxonomyContentItemId": "vttxnivel00000000000000000"
+                },
+                "Nivel": {
+                  "Peso": {
+                    "Value": 40
+                  },
+                  "VagaDestaque": {
+                    "Value": true
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sitemaps",
+      "Data": [
+        {
+          "$type": "OrchardCore.Sitemaps.Models.Sitemap, OrchardCore.Sitemaps.Abstractions",
+          "SitemapId": "vtsitemap000000000000000",
+          "Name": "Sitemap",
+          "Enabled": true,
+          "Path": "sitemap.xml",
+          "SitemapSources": [
+            {
+              "$type": "OrchardCore.Sitemaps.Models.ContentTypesSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsrcstores00000000000000",
+              "IndexAll": false,
+              "LimitItems": false,
+              "ChangeFrequency": 0,
+              "Priority": 5,
+              "ContentTypes": [
+                {
+                  "ContentTypeName": "Loja",
+                  "ChangeFrequency": 0,
+                  "Priority": 5
+                },
+                {
+                  "ContentTypeName": "Blog",
+                  "ChangeFrequency": 0,
+                  "Priority": 5
+                },
+                {
+                  "ContentTypeName": "BlogPost",
+                  "ChangeFrequency": 0,
+                  "Priority": 5
+                },
+                {
+                  "ContentTypeName": "Pagina",
+                  "ChangeFrequency": 0,
+                  "Priority": 5
+                }
+              ]
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000000",
+              "Path": "bairro/copacabana",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000001",
+              "Path": "bairro/ipanema",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000002",
+              "Path": "bairro/leblon",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000003",
+              "Path": "bairro/botafogo",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000004",
+              "Path": "bairro/flamengo",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000005",
+              "Path": "bairro/tijuca",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000006",
+              "Path": "bairro/centro",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000007",
+              "Path": "bairro/lapa",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000008",
+              "Path": "bairro/barra",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000009",
+              "Path": "bairro/meier",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000010",
+              "Path": "categoria/pizza",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000011",
+              "Path": "categoria/japones",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000012",
+              "Path": "categoria/hamburguer",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000013",
+              "Path": "categoria/marmita",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000014",
+              "Path": "categoria/acai-e-doces",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000015",
+              "Path": "categoria/padaria",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000016",
+              "Path": "categoria/arabe",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000017",
+              "Path": "categoria/brasileira",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000018",
+              "Path": "categoria/saudavel",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000019",
+              "Path": "categoria/lanches",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000020",
+              "Path": "categoria/cafeteria",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000021",
+              "Path": "preco/ate-30",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000022",
+              "Path": "preco/30-a-60",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000023",
+              "Path": "preco/acima-de-60",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000024",
+              "Path": "ocasiao/natal",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000025",
+              "Path": "ocasiao/ano-novo",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000026",
+              "Path": "ocasiao/carnaval",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000027",
+              "Path": "ocasiao/pascoa",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000028",
+              "Path": "ocasiao/dia-das-maes",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000029",
+              "Path": "ocasiao/dia-dos-namorados",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000030",
+              "Path": "ocasiao/festa-junina",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000031",
+              "Path": "ocasiao/dia-de-jogo",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000032",
+              "Path": "ocasiao/aniversario",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000033",
+              "Path": "experiencia/a-dois",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000034",
+              "Path": "experiencia/familia",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000035",
+              "Path": "experiencia/kids",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000036",
+              "Path": "experiencia/happy-hour",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000037",
+              "Path": "experiencia/almoco-de-trabalho",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000038",
+              "Path": "experiencia/maratona",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000039",
+              "Path": "experiencia/de-madrugada",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000040",
+              "Path": "embalagem/para-presente",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000041",
+              "Path": "embalagem/retornavel",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000042",
+              "Path": "embalagem/compostavel",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000043",
+              "Path": "embalagem/sem-plastico",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000044",
+              "Path": "embalagem/kit-festa",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000045",
+              "Path": "eco/locais",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000046",
+              "Path": "eco/organicos",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000047",
+              "Path": "eco/reduz-desperdicio",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000048",
+              "Path": "eco/entrega-de-bike",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000049",
+              "Path": "dieta/vegano",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000050",
+              "Path": "dieta/vegetariano",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000051",
+              "Path": "dieta/sem-gluten",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000052",
+              "Path": "dieta/sem-lactose",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000053",
+              "Path": "dieta/low-carb",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000054",
+              "Path": "dieta/halal-kosher",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000055",
+              "Path": "horario/cafe",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000056",
+              "Path": "horario/almoco",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000057",
+              "Path": "horario/tarde",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000058",
+              "Path": "horario/jantar",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000059",
+              "Path": "horario/madrugada",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000060",
+              "Path": "comodidade/retirada",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000061",
+              "Path": "comodidade/agendamento",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000062",
+              "Path": "comodidade/empresas",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            },
+            {
+              "$type": "OrchardCore.Sitemaps.Models.CustomPathSitemapSource, OrchardCore.Sitemaps.Abstractions",
+              "Id": "vtsm0000000000000000000063",
+              "Path": "comodidade/encomenda",
+              "ChangeFrequency": 0,
+              "Priority": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{% assign ci = Model.ContentItem %}
+{% assign loja = ci.Content.Loja %}
+{% assign bairros = loja.Bairro | taxonomy_terms %}
+{% assign cats = loja.Categorias | taxonomy_terms %}
+{% assign nivelId = loja.Nivel.TermContentItemIds.first %}
+{% assign bairro = bairros.first %}
+{% assign bslug = "" %}
+{% if bairro %}{% assign bslug = bairro.Content.AutoroutePart.Path | default: bairro.AutoroutePart.Path | split: "/" | last %}{% endif %}
+{% assign origem = "home" %}
+{% if Request.Path contains "/busca" %}{% assign origem = "busca" %}{% endif %}
+{% if Request.Path contains "/blog" %}{% assign origem = "blog" %}{% endif %}
+{% if Request.Path contains "/bairro/" %}{% assign origem = "bairro" %}{% endif %}
+{% if Request.Path contains "/categoria/" %}{% assign origem = "categoria" %}{% endif %}
+{% if Request.Path contains "/ocasiao/" or Request.Path contains "/experiencia/" or Request.Path contains "/preco/" or Request.Path contains "/embalagem/" or Request.Path contains "/eco/" or Request.Path contains "/dieta/" or Request.Path contains "/horario/" or Request.Path contains "/comodidade/" %}{% assign origem = "termo" %}{% endif %}
+<article class="loja-card" data-loja-bairro="{{ bslug }}" data-ordem="{{ loja.PesoNivel.Value | plus: 0 }}" data-lat="{{ loja.Ponto.Latitude | replace: ',', '.' }}" data-lng="{{ loja.Ponto.Longitude | replace: ',', '.' }}">
+    <a class="photo" href="{{ ci | display_url }}?origem={{ origem }}">
+        {% if loja.Fotos.Paths.size > 0 %}<img src="{{ loja.Fotos.Paths.first | asset_url | resize_url: width: 960, height: 720, mode: 'crop' }}" alt="{{ ci.DisplayText }}" loading="lazy">{% endif %}
+        <span class="marca">{{ ci.DisplayText | slice: 0, 1 }}</span>
+        {% if nivelId == "__NIVEL_SELO__" %}<span class="badge selo">Destaque</span>{% endif %}
+        {% if nivelId == "__NIVEL_FUNDA__" %}<span class="badge fundadora">Fundadora</span>{% endif %}
+    </a>
+    <div class="card-body">
+        {% if ci.DisplayText contains "exemplo" %}<span class="exemplo">Loja exemplo</span>{% endif %}
+        <h3><a href="{{ ci | display_url }}?origem={{ origem }}">{{ ci.DisplayText }}</a></h3>
+        <p class="meta">{% if bairro %}{{ bairro.DisplayText }}{% endif %}</p>
+        <div class="chips">{% for cat in cats %}<a class="chip" href="{{ cat | display_url }}">{{ cat.DisplayText }}</a>{% endfor %}</div>
+    </div>
+</article>

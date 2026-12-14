@@ -1,0 +1,33 @@
+@model Legos.Vitrine.MetricasViewModel
+<h1>Métricas da vitrine</h1>
+<p>Totais do mês <strong>@Model.Mes</strong> (UTC). Só agregados: sem IP, navegador ou identificador de pessoa.</p>
+<form method="get">
+    <label>Mês <input name="mes" value="@Model.Mes" /></label>
+    <button type="submit">Ver</button>
+</form>
+<h2>Por loja</h2>
+<table class="table table-sm">
+    <thead><tr><th>Loja</th><th>Nível</th><th>Visitas</th><th>Cliques</th><th>Por canal</th></tr></thead>
+    <tbody>
+    @foreach (var loja in Model.Lojas)
+    {
+        <tr>
+            <td>@loja.Nome</td>
+            <td>@loja.Nivel</td>
+            <td>@loja.Visitas</td>
+            <td>@loja.Cliques</td>
+            <td>@string.Join(", ", loja.PorCanal.Select(item => $"{item.Nome} {item.Total}"))</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<h2>Cliques por canal</h2>
+<table class="table table-sm"><tbody>@foreach (var item in Model.CliquesPorCanal) { <tr><td>@item.Nome</td><td>@item.Total</td></tr> }</tbody></table>
+<h2>Lojas por nível</h2>
+<table class="table table-sm"><tbody>@foreach (var item in Model.LojasPorNivel) { <tr><td>@item.Nome</td><td>@item.Total</td></tr> }</tbody></table>
+<h2>Cliques por nível</h2>
+<table class="table table-sm"><tbody>@foreach (var item in Model.CliquesPorNivel) { <tr><td>@item.Nome</td><td>@item.Total</td></tr> }</tbody></table>
+<h2>Visitas dos posts</h2>
+<table class="table table-sm"><tbody>@foreach (var post in Model.Posts) { <tr><td>@post.Nome</td><td>@post.Visitas</td></tr> }</tbody></table>
+<h2>Cliques vindos do blog</h2>
+<table class="table table-sm"><tbody>@foreach (var item in Model.CliquesBlog) { <tr><td>@item.Nome</td><td>@item.Total</td></tr> }</tbody></table>

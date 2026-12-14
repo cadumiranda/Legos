@@ -1,0 +1,12 @@
+{% assign ci = Model.ContentItem %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+<section class="page wrap">
+    <h1>{{ ci.DisplayText }}</h1>
+    <p class="lede">Textos de exemplo. Nada aqui é uma pauta publicada.</p>
+    <div class="cards">
+        {% assign posts = Queries.PostsRecentes | query: limit: 20 %}
+        {% for post in posts %}
+        <article class="loja-card"><div class="card-body"><span class="exemplo">Post exemplo</span><h3><a href="{{ post | display_url }}">{{ post.DisplayText }}</a></h3><p class="meta">{{ post.PublishedUtc | local | date: "dd/MM/yyyy" }}</p></div></article>
+        {% endfor %}
+    </div>
+</section>
