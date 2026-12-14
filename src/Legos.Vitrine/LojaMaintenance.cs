@@ -1,3 +1,4 @@
+using System.Text.Json.Dynamic;
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentManagement;
@@ -23,16 +24,15 @@ public sealed class LevelWeightHandler : ContentHandlerBase
             return;
         }
 
-        var loja = context.ContentItem.Content["Loja"] as JsonObject;
+            var loja = ContentParts.Object(context.ContentItem, "Loja");
         if (loja == null)
         {
             return;
         }
 
         var manager = _services.GetRequiredService<IContentManager>();
-        var nivel = loja["Nivel"] as JsonObject;
-        var termId = nivel?["TermContentItemIds"]?[0]?.ToString();
-        var taxonomyId = nivel?["TaxonomyContentItemId"]?.ToString();
+        var termId = JsonNodes.Text(loja["Nivel"]?["TermContentItemIds"]?[0]);
+        var taxonomyId = JsonNodes.Text(loja["Nivel"]?["TaxonomyContentItemId"]);
         if (!string.IsNullOrEmpty(termId) && !string.IsNullOrEmpty(taxonomyId))
         {
             var taxonomy = await manager.GetAsync(taxonomyId);
@@ -43,6 +43,7 @@ public sealed class LevelWeightHandler : ContentHandlerBase
         }
 
         loja["TextoBusca"] = new JsonObject { ["Text"] = await SearchTextAsync(manager, loja) };
+        context.ContentItem.Content["Loja"] = loja;
     }
 
     private static async Task<string> SearchTextAsync(IContentManager manager, JsonObject loja)
@@ -87,13 +88,18 @@ public sealed class LevelWeightHandler : ContentHandlerBase
         var session = _services.GetRequiredService<ISession>();
         var manager = _services.GetRequiredService<IContentManager>();
         var stores = await session.Query<ContentItem, ContentItemIndex>(index =>
-                index.ContentType == "Loja" && index.Published && index.Latest)
+                index.ContentType == "Loja" && index.Latest)
             .ListAsync();
 
         foreach (var store in stores)
         {
-            var loja = store.Content["Loja"] as JsonObject;
-            var termId = loja?["Nivel"]?["TermContentItemIds"]?[0]?.ToString();
+            if (!store.Published)
+            {
+                continue;
+            }
+
+            var loja = ContentParts.Object(store, "Loja");
+            var termId = JsonNodes.Text(loja?["Nivel"]?["TermContentItemIds"]?[0]);
             if (loja == null || string.IsNullOrEmpty(termId))
             {
                 continue;
@@ -112,6 +118,7 @@ public sealed class LevelWeightHandler : ContentHandlerBase
 
             loja["PesoNivel"] = new JsonObject { ["Value"] = peso };
             loja["EmDestaque"] = new JsonObject { ["Value"] = destaque };
+            store.Content["Loja"] = loja;
             await manager.UpdateAsync(store);
             await manager.PublishAsync(store);
         }
@@ -134,19 +141,24 @@ public sealed class LevelExpiryService
         var today = DateTime.UtcNow.Date;
         var changed = 0;
         var stores = await _session.Query<ContentItem, ContentItemIndex>(index =>
-                index.ContentType == "Loja" && index.Published && index.Latest)
+                index.ContentType == "Loja" && index.Latest)
             .ListAsync();
 
         foreach (var store in stores)
         {
-            var loja = store.Content["Loja"] as JsonObject;
+            if (!store.Published)
+            {
+                continue;
+            }
+
+            var loja = ContentParts.Object(store, "Loja");
             if (loja == null || !TryReadDate(loja["FimNivel"], out var end) || end.Date >= today)
             {
                 continue;
             }
 
-            var current = loja["Nivel"]?["TermContentItemIds"]?[0]?.ToString();
-            var target = loja["NivelAposExpirar"]?["TermContentItemIds"]?[0]?.ToString();
+            var current = JsonNodes.Text(loja["Nivel"]?["TermContentItemIds"]?[0]);
+            var target = JsonNodes.Text(loja["NivelAposExpirar"]?["TermContentItemIds"]?[0]);
             if (string.IsNullOrEmpty(target))
             {
                 target = VitrineIds.NivelGratis;
@@ -157,8 +169,11 @@ public sealed class LevelExpiryService
                 continue;
             }
 
-            var taxonomyId = loja["Nivel"]?["TaxonomyContentItemId"]?.ToString()
-                ?? loja["NivelAposExpirar"]?["TaxonomyContentItemId"]?.ToString();
+            var taxonomyId = JsonNodes.Text(loja["Nivel"]?["TaxonomyContentItemId"]);
+            if (string.IsNullOrEmpty(taxonomyId))
+            {
+                taxonomyId = JsonNodes.Text(loja["NivelAposExpirar"]?["TaxonomyContentItemId"]);
+            }
             if (string.IsNullOrEmpty(taxonomyId))
             {
                 continue;
@@ -169,6 +184,15 @@ public sealed class LevelExpiryService
                 ["TaxonomyContentItemId"] = taxonomyId,
                 ["TermContentItemIds"] = new JsonArray(target)
             };
+            var taxonomy = await _contentManager.GetAsync(taxonomyId);
+            if (taxonomy != null)
+            {
+                var term = TermGraph.Find(ContentParts.Object(taxonomy, "TaxonomyPart")?["Terms"], target);
+                var nivelNode = term?["Nivel"];
+                loja["PesoNivel"] = new JsonObject { ["Value"] = ChannelLinks.ReadDecimal(nivelNode?["Peso"]) };
+                loja["EmDestaque"] = new JsonObject { ["Value"] = ChannelLinks.ReadBool(nivelNode?["VagaDestaque"]) };
+            }
+            store.Content["Loja"] = loja;
 
             await _contentManager.UpdateAsync(store);
             await _contentManager.PublishAsync(store);
@@ -187,13 +211,37 @@ public sealed class LevelExpiryService
             return false;
         }
 
-        if (value is JsonValue json && json.TryGetValue<DateTime>(out var parsed))
+        if (value is JsonValue json)
         {
-            date = parsed;
-            return true;
+            if (json.TryGetValue<DateTime>(out var parsed))
+            {
+                date = parsed;
+                return true;
+            }
+
+            if (json.TryGetValue<string>(out var text) && DateTime.TryParse(text, out parsed))
+            {
+                date = parsed;
+                return true;
+            }
         }
 
-        return DateTime.TryParse(value.ToString(), out date);
+        return DateTime.TryParse(value.ToString().Trim('"'), out date);
+    }
+
+}
+
+static class ContentParts
+{
+    public static JsonObject? Object(ContentItem store, string name)
+    {
+        object? node = store.Content[name];
+        if (node is JsonDynamicObject dynamicObject)
+        {
+            return dynamicObject;
+        }
+
+        return node as JsonObject;
     }
 }
 

@@ -22,4 +22,6 @@ As fotos em `wwwroot/vitrine/` são ilustrações geradas para este demo (hero, 
 - O botão de pedido passa por `/ir/...` e volta para o link salvo no canal. Destino desconhecido, canal inativo ou URL vazia respondem 404.
 - Em Copacabana o teto de destaque é 1. A loja com selo fica na vaga; a Fundadora vem em seguida; o outro destaque passa para o fim da faixa.
 
-Eco, embalagem e dieta aparecem como “informado pela loja”: o site não emite selo. O JSON-LD de horário inclui cada dia que tem um intervalo `abre-fecha`. O primeiro intervalo do texto entra; um segundo intervalo separado por vírgula fica só na página.
+Eco, embalagem e dieta aparecem como “informado pela loja”: o site não emite selo. O JSON-LD de horário inclui cada intervalo `abre-fecha` de cada dia. O café de exemplo usa dois intervalos no mesmo dia (`07:00-11:00, 14:00-18:00`).
+
+A Fatia da Esquina tem o fim do nível em 2026-12-01, então já venceu. O timer `20 * * * *` (e o botão em Admin > Vitrine > Métricas) troca o nível dela para Grátis. Antes disso a página ainda mostra Destaque. O índice de busca é preenchido na publicação das lojas; a recipe não dispara um rebuild que disputa o lock do Lucene.

@@ -1,6 +1,13 @@
 @model Legos.Vitrine.MetricasViewModel
 <h1>Métricas da vitrine</h1>
 <p>Totais do mês <strong>@Model.Mes</strong> (UTC). Só agregados: sem IP, navegador ou identificador de pessoa.</p>
+@if (TempData["Expirados"] is not null)
+{
+    <p>Níveis vencidos atualizados: <strong>@TempData["Expirados"]</strong>. O mesmo trabalho roda no timer de cada hora.</p>
+}
+<form method="post" asp-area="Legos.Vitrine" asp-controller="Metricas" asp-action="Expirar">
+    <button type="submit">Expirar níveis vencidos</button>
+</form>
 <form method="get">
     <label>Mês <input name="mes" value="@Model.Mes" /></label>
     <button type="submit">Ver</button>

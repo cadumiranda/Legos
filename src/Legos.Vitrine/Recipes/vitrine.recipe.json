@@ -1968,43 +1968,6 @@
       ]
     },
     {
-      "name": "CreateOrUpdateIndexProfile",
-      "indexes": [
-        {
-          "IndexName": "Lojas",
-          "ProviderName": "Lucene",
-          "Type": "Content",
-          "Name": "Lojas",
-          "IndexLatest": false,
-          "Culture": "any",
-          "IndexedContentTypes": [
-            "Loja"
-          ],
-          "Properties": {
-            "LuceneIndexMetadata": {
-              "StoreSourceData": false,
-              "AnalyzerName": "standardanalyzer"
-            },
-            "ContentIndexMetadata": {
-              "IndexLatest": false,
-              "IndexedContentTypes": [
-                "Loja"
-              ],
-              "Culture": "any"
-            },
-            "LuceneIndexDefaultQueryMetadata": {
-              "DefaultVersion": "LUCENE_30",
-              "QueryAnalyzerName": "standardanalyzer",
-              "AllowLuceneQueries": false,
-              "DefaultSearchFields": [
-                "Content.ContentItem.FullText"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
       "name": "Roles",
       "Roles": [
         {

@@ -94,14 +94,16 @@
             {% elsif dia contains "sex" or dia contains "fri" %}{% assign texto = loja.Content.Horario.Sexta.Text %}
             {% elsif dia contains "sáb" or dia contains "sab" or dia contains "sat" %}{% assign texto = loja.Content.Horario.Sabado.Text %}
             {% elsif dia contains "dom" or dia contains "sun" %}{% assign texto = loja.Content.Horario.Domingo.Text %}{% endif %}
-            {% assign pedaco = texto | split: "," | first %}
-            {% assign abre = pedaco | split: "-" | first | strip %}
-            {% assign fecha = pedaco | split: "-" | last | strip %}
             {% assign abertoOk = false %}
-            {% if texto != blank and abre != fecha %}
-                {% if abre <= fecha %}{% if abre <= agora and agora <= fecha %}{% assign abertoOk = true %}{% endif %}
-                {% elsif agora >= abre or agora <= fecha %}{% assign abertoOk = true %}{% endif %}
-            {% endif %}
+            {% assign pedacos = texto | split: "," %}
+            {% for pedaco in pedacos %}
+                {% assign abre = pedaco | split: "-" | first | strip %}
+                {% assign fecha = pedaco | split: "-" | last | strip %}
+                {% if texto != blank and abre != fecha %}
+                    {% if abre <= fecha %}{% if abre <= agora and agora <= fecha %}{% assign abertoOk = true %}{% endif %}
+                    {% elsif agora >= abre or agora <= fecha %}{% assign abertoOk = true %}{% endif %}
+                {% endif %}
+            {% endfor %}
             {% unless abertoOk %}{% assign ok = false %}{% endunless %}
         {% endif %}
         {% if ok %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}

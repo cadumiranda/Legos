@@ -14,13 +14,15 @@ public sealed class MetricasController : Controller
     private readonly ISession _session;
     private readonly IContentManager _contentManager;
     private readonly IAuthorizationService _authorization;
+    private readonly LevelExpiryService _expiry;
 
-    public MetricasController(IClickTracker tracker, ISession session, IContentManager contentManager, IAuthorizationService authorization)
+    public MetricasController(IClickTracker tracker, ISession session, IContentManager contentManager, IAuthorizationService authorization, LevelExpiryService expiry)
     {
         _tracker = tracker;
         _session = session;
         _contentManager = contentManager;
         _authorization = authorization;
+        _expiry = expiry;
     }
 
     [Admin("Vitrine/Metricas", "VitrineMetricas")]
@@ -89,6 +91,20 @@ public sealed class MetricasController : Controller
         };
 
         return View(model);
+    }
+
+    [Admin("Vitrine/Metricas/Expirar", "VitrineMetricasExpirar")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Expirar()
+    {
+        if (!await _authorization.AuthorizeAsync(User, VitrinePermissions.ManageMetrics))
+        {
+            return Forbid();
+        }
+
+        TempData["Expirados"] = await _expiry.ExpireAsync();
+        return RedirectToAction(nameof(Index));
     }
 
     private async Task<string> NivelNomeAsync(ContentItem store)

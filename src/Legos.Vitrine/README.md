@@ -10,9 +10,9 @@ O produto que usa o bloco é `src/Legos.PedeUmIfood.Web`.
 - Dez taxonomias editáveis no admin, cada termo com página própria: Bairro, Categoria, Faixa de preço (escolha única), Datas festivas, Experiências, Embalagens, Eco, Dietas, Horários de refeição e Comodidades. Bairro e Categoria têm teto de destaques. Nível (Grátis, Fundadora, Destaque, Destaque com selo) não tem página pública. O peso do termo é copiado para a loja na publicação. Se o peso do nível mudar, as lojas já publicadas são atualizadas junto.
 - Blog nativo (`Blog` + `BlogPost`) com as mesmas taxonomias, pilar, data de atualização, código, campanha e perguntas.
 - Papéis: `Lojista` edita a própria loja e não publica. `Moderador` publica e edita qualquer loja, post, mídia e taxonomia, e vê as métricas.
-- Índice Lucene `Lojas`, consultas SQL simples e página de busca. Na publicação, o nome do bairro e das outras taxonomias entra no texto do índice, então a busca acha a loja pela categoria e pelo bairro.
+- Consultas SQL e a consulta Lucene `BuscaLojas`. O índice `Lojas` é criado no fim da recipe do produto, depois das lojas, para não disputar o lock na primeira indexação. Na publicação, o nome do bairro e das outras taxonomias entra no texto do índice.
 - Sitemap dos tipos públicos e dos termos semeados. Páginas de combinação ficam de fora.
-- Workflows: e-mail ao placeholder `moderador@example.com` quando uma loja é criada ou atualizada (se o SMTP falhar, um `LogTask` registra o erro); timer `20 * * * *` chama a atividade `ExpirarNivelTask`; cadastro de usuário atribui o papel `Lojista`, exceto quem já é `Administrator` (o usuário criado no setup).
+- Workflows: e-mail ao placeholder `moderador@example.com` quando uma loja é criada ou atualizada (se o SMTP falhar, um `LogTask` registra o erro); timer `20 * * * *` chama a atividade `ExpirarNivelTask`; o mesmo trabalho tem o botão “Expirar níveis vencidos” em Vitrine > Métricas; cadastro de usuário atribui o papel `Lojista`, exceto quem já é `Administrator` (o usuário criado no setup).
 
 ## Código próprio
 
