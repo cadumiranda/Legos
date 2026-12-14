@@ -1,0 +1,36 @@
+{% assign ci = Model.ContentItem %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+{% assign teto = 99 %}
+{% if ci.ContentType == "Bairro" or ci.ContentType == "Categoria" %}
+  {% assign teto = ci.Content[ci.ContentType].TetoDestaque.Value | plus: 0 %}
+  {% if teto < 1 %}{% assign teto = 3 %}{% endif %}
+{% endif %}
+{% assign lojas = Queries.LojasPorTermo | query: termId: ci.ContentItemId, limit: 60 %}
+<section class="page wrap">
+    <p class="meta"><a href="{{ '~/' | href }}">Início</a> · {{ ci.DisplayText }}</p>
+    <h1>{{ ci.DisplayText }}</h1>
+    {% if ci.ContentType == "Eco" or ci.ContentType == "Embalagem" or ci.ContentType == "Dieta" %}<p class="aviso-loja">Atributo informado pela loja. Este site não emite selo.</p>{% endif %}
+    <div class="cards">
+        {% assign shown40 = 0 %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 40 %}{% if shown40 < teto %}{% assign shown40 = shown40 | plus: 1 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endif %}{% endfor %}
+        {% assign shown30 = 0 %}{% assign room = teto | minus: shown40 %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 30 and peso < 40 %}{% if shown30 < room %}{% assign shown30 = shown30 | plus: 1 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endif %}{% endfor %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 20 and peso < 30 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endfor %}
+        {% assign skip = 0 %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 40 %}{% assign skip = skip | plus: 1 %}{% if skip > shown40 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endif %}{% endfor %}
+        {% assign skip = 0 %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 30 and peso < 40 %}{% assign skip = skip | plus: 1 %}{% if skip > shown30 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endif %}{% endfor %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso < 20 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endfor %}
+    </div>
+</section>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":{{ ci.DisplayText | json | raw }},"itemListElement":[
+{% for loja in lojas %}{"@type":"ListItem","position":{{ forloop.index }},"name":{{ loja.DisplayText | json | raw }},"url":{{ loja | display_url | absolute_url | json | raw }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Início","item":{{ "~/" | href | absolute_url | json | raw }}},
+{"@type":"ListItem","position":2,"name":{{ ci.DisplayText | json | raw }},"item":{{ ci | display_url | absolute_url | json | raw }}}
+]}
+</script>

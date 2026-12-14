@@ -1,0 +1,86 @@
+{% assign ci = Model.ContentItem %}
+{% assign loja = ci.Content.Loja %}
+{% assign bairros = loja.Bairro | taxonomy_terms %}
+{% assign cats = loja.Categorias | taxonomy_terms %}
+{% assign bairro = bairros.first %}
+{% assign nivelId = loja.Nivel.TermContentItemIds.first %}
+{% assign origem = "loja" %}
+{% if Request.Query.origem.size > 0 %}{% assign origem = Request.Query.origem.first %}{% endif %}
+{% capture utm %}{% if Request.Query.utm_source.first %}&utm_source={{ Request.Query.utm_source.first | url_encode }}{% endif %}{% if Request.Query.utm_medium.first %}&utm_medium={{ Request.Query.utm_medium.first | url_encode }}{% endif %}{% if Request.Query.utm_campaign.first %}&utm_campaign={{ Request.Query.utm_campaign.first | url_encode }}{% endif %}{% if Request.Query.utm_content.first %}&utm_content={{ Request.Query.utm_content.first | url_encode }}{% endif %}{% endcapture %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+<article class="page wrap">
+    <p class="meta"><a href="{{ '~/' | href }}">Início</a>{% if bairro %} · <a href="{{ bairro | display_url }}">{{ bairro.DisplayText }}</a>{% endif %} · {{ ci.DisplayText }}</p>
+    {% if ci.DisplayText contains "exemplo" %}<p class="exemplo">Loja exemplo — estabelecimento fictício</p>{% endif %}
+    <div class="store-hero">{% if loja.Fotos.Paths.size > 0 %}<img src="{{ loja.Fotos.Paths.first | asset_url | resize_url: width: 1600, height: 900, mode: 'crop' }}" alt="{{ ci.DisplayText }}">{% endif %}</div>
+    <div class="store-head">
+        <span class="marca">{{ ci.DisplayText | slice: 0, 1 }}</span>
+        <div>
+            <h1>{{ ci.DisplayText }}</h1>
+            <p class="meta">{% if bairro %}{{ bairro.DisplayText }}{% endif %}{% if loja.Endereco.Text %} · {{ loja.Endereco.Text }}{% endif %}</p>
+            {% if nivelId == "__NIVEL_SELO__" %}<span class="badge selo">Destaque</span>{% endif %}
+            {% if nivelId == "__NIVEL_FUNDA__" %}<span class="badge fundadora">Fundadora</span>{% endif %}
+        </div>
+    </div>
+    <div class="actions">
+        {% for canal in ci.Content.Canais.ContentItems %}
+            {% assign p = canal.CanalDePedido %}{% if p.Tipo.Text == blank %}{% assign p = canal.Content.CanalDePedido %}{% endif %}
+            {% assign idcanal = canal.ContentItemId | default: canal.Content.ContentItemId %}
+            {% if p.Principal.Value == true and p.Ativo.Value == true and p.Url.Text != blank %}
+            <a class="btn" href="/ir/{{ ci.ContentItemId }}/{{ idcanal }}?origem={{ origem }}{{ utm }}">{{ p.TextoBotao.Text | default: p.Tipo.Text }}</a>
+            {% endif %}
+        {% endfor %}
+        {% for canal in ci.Content.Canais.ContentItems %}
+            {% assign p = canal.CanalDePedido %}{% if p.Tipo.Text == blank %}{% assign p = canal.Content.CanalDePedido %}{% endif %}
+            {% assign idcanal = canal.ContentItemId | default: canal.Content.ContentItemId %}
+            {% if p.Principal.Value != true and p.Ativo.Value == true and p.Url.Text != blank %}
+            <a class="btn ghost" href="/ir/{{ ci.ContentItemId }}/{{ idcanal }}?origem={{ origem }}{{ utm }}">{{ p.TextoBotao.Text | default: p.Tipo.Text }}</a>
+            {% endif %}
+        {% endfor %}
+    </div>
+    <div class="prose">{{ ci.Content.MarkdownBodyPart.Markdown | markdownify | raw }}</div>
+    <h2>Horário informado pela loja</h2>
+    <div class="horas">
+        <span>Segunda</span><span>{{ ci.Content.Horario.Segunda.Text | default: "não informado" }}</span>
+        <span>Terça</span><span>{{ ci.Content.Horario.Terca.Text | default: "não informado" }}</span>
+        <span>Quarta</span><span>{{ ci.Content.Horario.Quarta.Text | default: "não informado" }}</span>
+        <span>Quinta</span><span>{{ ci.Content.Horario.Quinta.Text | default: "não informado" }}</span>
+        <span>Sexta</span><span>{{ ci.Content.Horario.Sexta.Text | default: "não informado" }}</span>
+        <span>Sábado</span><span>{{ ci.Content.Horario.Sabado.Text | default: "não informado" }}</span>
+        <span>Domingo</span><span>{{ ci.Content.Horario.Domingo.Text | default: "não informado" }}</span>
+    </div>
+    {% assign dietas = loja.Dietas | taxonomy_terms %}
+    {% assign ecos = loja.Eco | taxonomy_terms %}
+    {% assign embalagens = loja.Embalagens | taxonomy_terms %}
+    {% assign refeicoes = loja.Horarios | taxonomy_terms %}
+    {% assign ocasioes = loja.DatasFestivas | taxonomy_terms %}
+    {% assign experiencias = loja.Experiencias | taxonomy_terms %}
+    {% assign comodidades = loja.Comodidades | taxonomy_terms %}
+    <h3>Cozinha</h3><div class="chips">{% for cat in cats %}<a class="chip" href="{{ cat | display_url }}">{{ cat.DisplayText }}</a>{% endfor %}</div>
+    <h3>Dietas e restrições <span class="aviso-loja">informado pela loja</span></h3><div class="chips">{% for t in dietas %}<a class="chip" href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>
+    <h3>Eco friendly <span class="aviso-loja">informado pela loja</span></h3><div class="chips">{% for t in ecos %}<a class="chip" href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>
+    <h3>Embalagens <span class="aviso-loja">informado pela loja</span></h3><div class="chips">{% for t in embalagens %}<a class="chip" href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>
+    <h3>Horários de refeição</h3><div class="chips">{% for t in refeicoes %}<a class="chip" href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>
+    <h3>Ocasiões</h3><div class="chips">{% for t in ocasioes %}<a class="chip" href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>
+    <h3>Experiências</h3><div class="chips">{% for t in experiencias %}<a class="chip" href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>
+    <h3>Comodidades</h3><div class="chips">{% for t in comodidades %}<a class="chip" href="{{ t | display_url }}">{{ t.DisplayText }}</a>{% endfor %}</div>
+</article>
+{% assign url = ci | display_url | absolute_url %}
+{% assign foto = "" %}{% if loja.Fotos.Paths.size > 0 %}{% assign foto = loja.Fotos.Paths.first | asset_url | absolute_url %}{% endif %}
+{% capture cozinhas %}{% for cat in cats %}{{ cat.DisplayText | json | raw }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{% capture specs %}{% assign first = true %}{% assign dias = "Segunda|Monday,Terca|Tuesday,Quarta|Wednesday,Quinta|Thursday,Sexta|Friday,Sabado|Saturday,Domingo|Sunday" | split: "," %}{% for dia in dias %}{% assign bits = dia | split: "|" %}{% if bits[0] == "Segunda" %}{% assign texto = ci.Content.Horario.Segunda.Text %}{% elsif bits[0] == "Terca" %}{% assign texto = ci.Content.Horario.Terca.Text %}{% elsif bits[0] == "Quarta" %}{% assign texto = ci.Content.Horario.Quarta.Text %}{% elsif bits[0] == "Quinta" %}{% assign texto = ci.Content.Horario.Quinta.Text %}{% elsif bits[0] == "Sexta" %}{% assign texto = ci.Content.Horario.Sexta.Text %}{% elsif bits[0] == "Sabado" %}{% assign texto = ci.Content.Horario.Sabado.Text %}{% else %}{% assign texto = ci.Content.Horario.Domingo.Text %}{% endif %}{% assign pedacos = texto | split: "," %}{% for pedaco in pedacos %}{% assign abre = pedaco | split: "-" | first | strip %}{% assign fecha = pedaco | split: "-" | last | strip %}{% if texto != blank and abre != blank and fecha != blank and abre != fecha %}{% unless first %},{% endunless %}{"@type":"OpeningHoursSpecification","dayOfWeek":"{{ bits[1] }}","opens":"{{ abre }}","closes":"{{ fecha }}"}{% assign first = false %}{% endif %}{% endfor %}{% endfor %}{% endcapture %}
+{% assign telefone = "" %}
+{% for canal in ci.Content.Canais.ContentItems %}
+    {% assign p = canal.CanalDePedido %}{% if p.Tipo.Text == blank %}{% assign p = canal.Content.CanalDePedido %}{% endif %}
+    {% if p.Tipo.Text == "telefone" and p.Url.Text != blank %}{% assign telefone = p.Url.Text %}{% endif %}
+{% endfor %}
+{% capture acoes %}{% assign first = true %}{% for canal in ci.Content.Canais.ContentItems %}{% assign p = canal.CanalDePedido %}{% if p.Tipo.Text == blank %}{% assign p = canal.Content.CanalDePedido %}{% endif %}{% assign idcanal = canal.ContentItemId | default: canal.Content.ContentItemId %}{% if p.Ativo.Value == true and p.Url.Text != blank %}{% unless first %},{% endunless %}{"@type":"OrderAction","name":{{ p.TextoBotao.Text | default: p.Tipo.Text | json | raw }},"target":{{ "/ir/" | append: ci.ContentItemId | append: "/" | append: idcanal | absolute_url | json | raw }}}{% assign first = false %}{% endif %}{% endfor %}{% endcapture %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":{{ ci.DisplayText | json | raw }},"url":{{ url | json | raw }}{% if foto != blank %},"image":{{ foto | json | raw }}{% endif %}{% if telefone != blank %},"telephone":{{ telefone | json | raw }}{% endif %}{% if bairro %},"address":{"@type":"PostalAddress","streetAddress":{{ loja.Endereco.Text | json | raw }},"addressLocality":{{ bairro.DisplayText | json | raw }},"addressRegion":"RJ","addressCountry":"BR"}{% endif %},"servesCuisine":[{{ cozinhas }}],"openingHoursSpecification":[{{ specs }}],"potentialAction":[{{ acoes }}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Início","item":{{ "~/" | href | absolute_url | json | raw }}}
+{% if bairro %},{"@type":"ListItem","position":2,"name":{{ bairro.DisplayText | json | raw }},"item":{{ bairro | display_url | absolute_url | json | raw }}}{% endif %}
+,{"@type":"ListItem","position":3,"name":{{ ci.DisplayText | json | raw }},"item":{{ url | json | raw }}}
+]}
+</script>

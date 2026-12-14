@@ -1,0 +1,116 @@
+{% assign ci = Model.ContentItem %}
+{% page_title_add_segment ci.DisplayText, position: "before" %}
+{% if ci.ContentItemId == "__HOME__" %}
+<section class="hero">
+    <img src="/vitrine/hero.jpg" alt="Mesa com pizza, açaí, marmita e café">
+    <div class="veil"></div>
+    <div class="wrap copy">
+        <p class="exemplo">Vitrine local · sem pedido dentro do site</p>
+        <h1>Onde pedir no seu bairro.</h1>
+        <p>A gente mostra a loja e o canal que ela mesma informou. O pedido acontece lá.</p>
+        <div class="panel" id="geo-root">
+            <h2>Mostrar primeiro as lojas perto de você</h2>
+            <p id="geo-msg">A localização fica só neste navegador, para escolher o bairro. Não enviamos nem guardamos a sua coordenada.</p>
+            <div class="row-actions"><button type="button" id="geo-btn">Usar minha localização</button></div>
+            <div id="geo-banner" class="banner" hidden><span>Mostrando primeiro: <strong data-geo-nome></strong></span><button type="button" class="ghost" id="geo-trocar">Trocar bairro</button></div>
+            <div class="chips">
+                {% assign taxB = Content.ContentItemId["__TAX_BAIRRO__"] %}
+                {% for termo in taxB.Content.TaxonomyPart.Terms %}
+                {% assign slug = termo.AutoroutePart.Path | default: termo.Content.AutoroutePart.Path | split: "/" | last %}
+                {% assign blat = termo.Bairro.Ponto.Latitude | default: termo.Content.Bairro.Ponto.Latitude %}
+                {% assign blng = termo.Bairro.Ponto.Longitude | default: termo.Content.Bairro.Ponto.Longitude %}
+                <button type="button" class="chip" data-bairro-slug="{{ slug }}" data-bairro-nome="{{ termo.DisplayText }}" data-lat="{{ blat | replace: ',', '.' }}" data-lng="{{ blng | replace: ',', '.' }}">{{ termo.DisplayText }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section wrap">
+    <h2>Com fome de quê?</h2>
+    <div class="tiles">
+        {% assign taxC = Content.ContentItemId["__TAX_CATEGORIA__"] %}
+        {% for termo in taxC.Content.TaxonomyPart.Terms %}
+        {% assign slug = termo.AutoroutePart.Path | default: termo.Content.AutoroutePart.Path | split: "/" | last %}
+        <a class="tile" href="{{ '~/categoria/' | append: slug | href }}"><img src="/vitrine/cat-{{ slug }}.jpg" alt="" loading="lazy"><span>{{ termo.DisplayText }}</span></a>
+        {% endfor %}
+    </div>
+</section>
+<section class="section wrap">
+    <h2>Lojas da vitrine</h2>
+    <p class="lede">Nomes com “Loja exemplo” são fictícios. Quem tem nível mais alto aparece antes.</p>
+    {% assign lojas = Queries.LojasPublicadas | query: limit: 24 %}
+    <div class="cards" id="loja-lista">
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 40 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endfor %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 30 and peso < 40 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endfor %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso >= 20 and peso < 30 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endfor %}
+        {% for loja in lojas %}{% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}{% if peso < 20 %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}{% endfor %}
+    </div>
+</section>
+{% elsif ci.ContentItemId == "__BUSCA__" %}
+<section class="page wrap">
+    <h1>Buscar lojas</h1>
+    <form class="busca" method="get" action="{{ '~/busca' | href }}"><input type="search" name="q" value="{{ Request.Query.q.first }}" placeholder="Nome ou descrição" aria-label="Busca"><label class="chip"><input type="checkbox" name="aberto" value="1"{% if Request.Query.aberto.first == "1" %} checked{% endif %}> Aberto agora</label><button type="submit">Buscar</button></form>
+    <div class="filtros">
+        {% assign grupos = "bairro|Bairro|__TAX_BAIRRO__,categoria|Categoria|__TAX_CATEGORIA__,preco|Faixa de preço|__TAX_PRECO__,ocasiao|Ocasiões|__TAX_OCASIAO__,experiencia|Experiências|__TAX_EXPERIENCIA__,embalagem|Embalagens|__TAX_EMBALAGEM__,eco|Eco friendly|__TAX_ECO__,dieta|Dietas|__TAX_DIETA__,horario|Horários|__TAX_HORARIO__,comodidade|Comodidades|__TAX_COMODIDADE__" | split: "," %}
+        {% for g in grupos %}
+            {% assign bits = g | split: "|" %}
+            {% assign tax = Content.ContentItemId[bits[2]] %}
+            <details class="filtro"><summary>{{ bits[1] }}</summary><div class="chips">
+                {% for termo in tax.Content.TaxonomyPart.Terms %}
+                <a class="chip" href="?q={{ Request.Query.q.first | url_encode }}&{{ bits[0] }}={{ termo.ContentItemId }}{% if Request.Query.aberto.first == "1" %}&aberto=1{% endif %}">{{ termo.DisplayText }}</a>
+                {% endfor %}
+            </div></details>
+        {% endfor %}
+    </div>
+    {% assign q = Request.Query.q.first %}
+    {% if q != blank %}{% assign base = Queries.BuscaLojas | query: q: q %}{% else %}{% assign base = Queries.LojasPublicadas | query: limit: 60 %}{% endif %}
+    {% assign agora = "now" | local | date: "%H:%M" %}
+    {% assign dia = "now" | local | date: "%A" | downcase %}
+    <div class="cards">
+    {% assign faixas = "40,30,20,0" | split: "," %}
+    {% for faixa in faixas %}
+    {% assign minimo = faixa | plus: 0 %}
+    {% assign topo = minimo | plus: 10 %}
+    {% for loja in base %}
+        {% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}
+        {% assign ok = false %}
+        {% if minimo == 0 %}{% if peso < 20 %}{% assign ok = true %}{% endif %}{% elsif peso >= minimo and peso < topo %}{% assign ok = true %}{% endif %}
+        {% if Request.Query.bairro.first != blank %}{% unless loja.Content.Loja.Bairro.TermContentItemIds contains Request.Query.bairro.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.categoria.first != blank %}{% unless loja.Content.Loja.Categorias.TermContentItemIds contains Request.Query.categoria.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.preco.first != blank %}{% unless loja.Content.Loja.FaixaPreco.TermContentItemIds contains Request.Query.preco.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.ocasiao.first != blank %}{% unless loja.Content.Loja.DatasFestivas.TermContentItemIds contains Request.Query.ocasiao.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.experiencia.first != blank %}{% unless loja.Content.Loja.Experiencias.TermContentItemIds contains Request.Query.experiencia.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.embalagem.first != blank %}{% unless loja.Content.Loja.Embalagens.TermContentItemIds contains Request.Query.embalagem.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.eco.first != blank %}{% unless loja.Content.Loja.Eco.TermContentItemIds contains Request.Query.eco.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.dieta.first != blank %}{% unless loja.Content.Loja.Dietas.TermContentItemIds contains Request.Query.dieta.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.horario.first != blank %}{% unless loja.Content.Loja.Horarios.TermContentItemIds contains Request.Query.horario.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.comodidade.first != blank %}{% unless loja.Content.Loja.Comodidades.TermContentItemIds contains Request.Query.comodidade.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.aberto.first == "1" %}
+            {% assign texto = "" %}
+            {% if dia contains "seg" or dia contains "mon" %}{% assign texto = loja.Content.Horario.Segunda.Text %}
+            {% elsif dia contains "ter" or dia contains "tue" %}{% assign texto = loja.Content.Horario.Terca.Text %}
+            {% elsif dia contains "qua" or dia contains "wed" %}{% assign texto = loja.Content.Horario.Quarta.Text %}
+            {% elsif dia contains "qui" or dia contains "thu" %}{% assign texto = loja.Content.Horario.Quinta.Text %}
+            {% elsif dia contains "sex" or dia contains "fri" %}{% assign texto = loja.Content.Horario.Sexta.Text %}
+            {% elsif dia contains "sáb" or dia contains "sab" or dia contains "sat" %}{% assign texto = loja.Content.Horario.Sabado.Text %}
+            {% elsif dia contains "dom" or dia contains "sun" %}{% assign texto = loja.Content.Horario.Domingo.Text %}{% endif %}
+            {% assign abertoOk = false %}
+            {% assign pedacos = texto | split: "," %}
+            {% for pedaco in pedacos %}
+                {% assign abre = pedaco | split: "-" | first | strip %}
+                {% assign fecha = pedaco | split: "-" | last | strip %}
+                {% if texto != blank and abre != fecha %}
+                    {% if abre <= fecha %}{% if abre <= agora and agora <= fecha %}{% assign abertoOk = true %}{% endif %}
+                    {% elsif agora >= abre or agora <= fecha %}{% assign abertoOk = true %}{% endif %}
+                {% endif %}
+            {% endfor %}
+            {% unless abertoOk %}{% assign ok = false %}{% endunless %}
+        {% endif %}
+        {% if ok %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}
+    {% endfor %}
+    {% endfor %}
+    </div>
+</section>
+{% else %}
+<article class="page wrap prose"><h1>{{ ci.DisplayText }}</h1>{{ ci.Content.HtmlBodyPart.Html | raw }}</article>
+{% endif %}

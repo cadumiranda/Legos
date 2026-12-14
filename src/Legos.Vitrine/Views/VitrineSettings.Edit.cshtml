@@ -1,0 +1,6 @@
+@model Legos.Vitrine.VitrineSettingsViewModel
+<div class="mb-3">
+    <label asp-for="MinimoLojasCombinacao" class="form-label">@T["Mínimo de lojas na combinação bairro + termo"]</label>
+    <input asp-for="MinimoLojasCombinacao" class="form-control" type="number" min="1" />
+    <span class="hint">@T["Abaixo desse número a página responde 404 e não entra no sitemap."]</span>
+</div>

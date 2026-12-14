@@ -1,0 +1,82 @@
+:root {
+  --paper: #fbf6ef; --ink: #241c16; --muted: #6d6258; --line: #eadfd2; --card: #fffdf9;
+  --terra: #c4622d; --terra-dark: #9a4620; --herb: #2c6b4a; --gold: #c4a15a;
+  --shadow: 0 16px 40px rgba(36, 28, 22, .08);
+  --serif: Fraunces, Palatino, Georgia, serif; --sans: Outfit, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body.vt { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+a { color: inherit; } img { max-width: 100%; display: block; }
+.wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+.top { position: sticky; top: 0; z-index: 20; background: rgba(251,246,239,.92); backdrop-filter: blur(10px); }
+.top-row { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 16px; }
+.brand { text-decoration: none; line-height: 1; }
+.brand strong { font-family: var(--serif); font-size: 1.45rem; letter-spacing: -.03em; }
+.brand span { display: block; color: var(--muted); font-size: .78rem; margin-top: 4px; }
+.nav { display: flex; gap: 18px; }
+.nav a { text-decoration: none; font-weight: 600; }
+.desktop { display: none; }
+.menu-toggle { list-style: none; cursor: pointer; font-weight: 650; }
+.menu-toggle::-webkit-details-marker { display: none; }
+.hero { position: relative; min-height: 78vh; display: grid; align-items: end; color: white; overflow: hidden; border-radius: 0 0 32px 32px; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(36,28,22,.12), rgba(36,28,22,.72)); }
+.hero .copy { position: relative; padding: 48px 0 56px; max-width: 680px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: .95; margin: 0 0 12px; letter-spacing: -.04em; }
+.panel { background: var(--card); color: var(--ink); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); margin-top: 18px; }
+.panel h2 { font-family: var(--serif); margin: 0 0 6px; }
+.row-actions, .actions, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+button, .btn { font: inherit; border: 0; cursor: pointer; border-radius: 999px; padding: 10px 16px; background: var(--terra); color: white; font-weight: 600; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+button:hover, .btn:hover { transform: translateY(-1px); background: var(--terra-dark); }
+.btn.ghost, button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.chip { display: inline-flex; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: white; border-radius: 999px; padding: 7px 12px; transition: transform .18s ease, border-color .18s ease; }
+.chip:hover, .chip.is-on { border-color: var(--ink); transform: translateY(-1px); background: #fff7ee; }
+.section { padding: 42px 0; }
+.section h2, .page h1 { font-family: var(--serif); letter-spacing: -.03em; }
+.lede, .meta { color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.tile { position: relative; min-height: 148px; border-radius: 18px; overflow: hidden; color: white; text-decoration: none; background: #efe4d6; }
+.tile img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.tile span { position: absolute; left: 12px; bottom: 12px; font-family: var(--serif); font-size: 1.35rem; text-shadow: 0 8px 18px rgba(0,0,0,.45); }
+.cards { display: grid; gap: 18px; }
+.loja-card { background: var(--card); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow); transition: transform .2s ease; }
+.loja-card:hover { transform: translateY(-3px); }
+.photo { position: relative; aspect-ratio: 4/3; background: #efe4d6; display: block; }
+.photo img, .store-hero img { width: 100%; height: 100%; object-fit: cover; }
+.marca { position: absolute; left: 14px; bottom: -22px; width: 58px; height: 58px; border-radius: 50%; background: var(--ink); color: white; display: grid; place-items: center; font-family: var(--serif); font-size: 1.4rem; border: 3px solid white; }
+.badge { position: absolute; top: 12px; right: 12px; background: white; border-radius: 999px; padding: 4px 10px; font-size: .78rem; font-weight: 700; }
+.badge.selo { background: var(--gold); } .badge.fundadora { background: #e7f2ea; color: var(--herb); }
+.card-body { padding: 32px 16px 16px; }
+.card-body h3 { font-family: var(--serif); font-size: 1.45rem; margin: 0; }
+.card-body h3 a { text-decoration: none; }
+.exemplo { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--terra-dark); font-weight: 700; }
+.page { padding: 28px 0 64px; }
+.store-hero { border-radius: 28px; overflow: hidden; aspect-ratio: 16/9; background: #efe4d6; max-height: 520px; }
+.store-head { display: flex; gap: 14px; align-items: end; margin-top: 16px; }
+.store-head .marca { position: relative; bottom: 0; }
+.prose p { margin: 0 0 1rem; }
+.horas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+.aviso-loja { font-size: .85rem; color: var(--muted); }
+.filtros { display: grid; gap: 10px; margin: 16px 0 22px; }
+.filtro { background: white; border-radius: 16px; padding: 8px 12px; border: 1px solid var(--line); }
+.filtro summary { cursor: pointer; font-weight: 650; }
+.busca { display: flex; gap: 8px; }
+.busca input { flex: 1; border: 1px solid var(--line); border-radius: 999px; padding: 12px 14px; font: inherit; }
+.post h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.02; }
+.faq { background: white; border-radius: 14px; padding: 10px 14px; margin: 8px 0; }
+.footer { padding: 28px 0 48px; color: var(--muted); }
+.banner { display: flex; justify-content: space-between; gap: 12px; align-items: center; background: #fff4e8; border-radius: 16px; padding: 10px 12px; margin: 12px 0; }
+.banner[hidden] { display: none; }
+@media (min-width: 800px) {
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .nav-panel { display: none; }
+  .desktop { display: flex; }
+  .filtro summary { pointer-events: none; list-style: none; }
+  details.filtro > *:not(summary) { display: flex !important; }
+}
+@media (max-width: 799px) {
+  .nav-panel .nav { display: none; position: absolute; right: 16px; background: white; border-radius: 16px; padding: 12px; box-shadow: var(--shadow); flex-direction: column; }
+  .nav-panel[open] .nav { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
