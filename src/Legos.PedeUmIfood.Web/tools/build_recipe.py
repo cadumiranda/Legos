@@ -76,7 +76,7 @@ def ctype(name, display, parts, **flags):
     body = {"ContentTypeSettings": settings}
     if flags.get("fulltext"):
         body["FullTextAspectSettings"] = {"IncludeFullTextTemplate": True, "IncludeBodyAspect": True, "IncludeDisplayText": True,
-            "FullTextTemplate": "{{ ContentItem.DisplayText }} {{ ContentItem.Content.MarkdownBodyPart.Markdown }} {{ ContentItem.Content.Loja.Endereco.Text }}"}
+            "FullTextTemplate": "{{ ContentItem.DisplayText }} {{ ContentItem.Content.MarkdownBodyPart.Markdown }} {{ ContentItem.Content.Loja.Endereco.Text }} {{ ContentItem.Content.Loja.TextoBusca.Text }}"}
     return {"Name": name, "DisplayName": display, "Settings": body, "ContentTypePartDefinitionRecords": parts}
 
 def content_model():
@@ -96,6 +96,7 @@ def content_model():
         field("BooleanField", "AutorizaCitacao", "Autoriza citação em post", 20),
         field("NumericField", "PesoNivel", "Peso do nível (automático)", 21),
         field("BooleanField", "EmDestaque", "Ocupa vaga de destaque (automático)", 22),
+        text("TextoBusca", "Texto de busca (automático)", 23, hint="Preenchido na publicação com bairro, categorias e demais taxonomias."),
     ]
     horas = [text(day, label, i, hint="Ex.: 11:00-23:00. Vazio se fechado.") for i, (day, label) in enumerate([
         ("Segunda", "Segunda"), ("Terca", "Terça"), ("Quarta", "Quarta"), ("Quinta", "Quinta"),
@@ -228,7 +229,7 @@ def tax_value(taxonomy_id, *term_ids):
 def media(path):
     return {"Paths": [path], "MediaTexts": ["Imagem ilustrativa de exemplo. Não é foto de uma loja real."]}
 
-def loja(item_id, title, path, bairro, categorias, nivel, peso, destaque, preco, extra, channels, foto, autoriza, endereco, horas_texto="11:00-23:00"):
+def loja(item_id, title, path, bairro, categorias, nivel, peso, destaque, preco, extra, channels, foto, autoriza, endereco, horas_texto="11:00-23:00", busca=""):
     return {"ContentItemId": item_id, "ContentType": "Loja", "DisplayText": title, **own(), "TitlePart": {"Title": title},
             "AutoroutePart": {"Path": path}, "MarkdownBodyPart": {"Markdown": f"**{title}** é fictícia. O pedido não acontece neste site."},
             "SeoMetaPart": {"Render": True, "MetaDescription": f"{title}, loja exemplo.", "Canonical": ""},
@@ -241,19 +242,19 @@ def loja(item_id, title, path, bairro, categorias, nivel, peso, destaque, preco,
                      "InicioNivel": {"Value": "2026-01-01T00:00:00Z"}, "FimNivel": {"Value": "2027-12-31T00:00:00Z"},
                      "PlanoMensal": {"Value": extra.get("plano", False)}, "InicioPlano": {"Value": "2026-01-01T00:00:00Z"},
                      "Logo": media("vitrine/loja-marca.jpg"), "Fotos": media(foto), "Ponto": {"Latitude": extra["lat"], "Longitude": extra["lng"]},
-                     "AutorizaCitacao": {"Value": autoriza}, "PesoNivel": {"Value": peso}, "EmDestaque": {"Value": destaque}},
+                     "AutorizaCitacao": {"Value": autoriza}, "PesoNivel": {"Value": peso}, "EmDestaque": {"Value": destaque}, "TextoBusca": {"Text": busca}},
             "Horario": horas(horas_texto), "Canais": {"ContentItems": channels}}
 
 def stores(catalog):
     b, c = catalog["bairro"], catalog["categoria"]
     o, e, em, eco, d, h, co, p = (catalog[k] for k in ["ocasiao", "experiencia", "embalagem", "eco", "dieta", "horario", "comodidade", "preco"])
     return [
-        loja(cid("vtlojaforno"), "Loja exemplo — Forno do Largo", "loja/forno-do-largo", b["copacabana"], [c["pizza"], c["brasileira"]], NIVEL["selo"], 40, True, p["30-a-60"], {"ocasiao": [o["dia-de-jogo"]], "experiencia": [e["familia"]], "embalagem": [em["para-presente"]], "eco": [eco["locais"]], "dieta": [d["vegetariano"]], "horario": [h["jantar"], h["almoco"]], "comodidade": [co["retirada"]], "plano": True, "lat": -22.9714, "lng": -43.1872}, [canal(cid("vtch01ifood"), "ifood", "https://example.com/pedido/forno-do-largo", 1, True, "Pedir pelo iFood"), canal(cid("vtch01zap"), "whatsapp", "21988887701", 2, False, "Chamar no WhatsApp"), canal(cid("vtch01site"), "site", "https://example.com/loja-exemplo/forno", 3, False, "Abrir o site")], "vitrine/loja-forno.jpg", True, "Rua Exemplar, 100"),
-        loja(cid("vtlojafatia"), "Loja exemplo — Fatia da Esquina", "loja/fatia-da-esquina", b["copacabana"], [c["pizza"], c["hamburguer"]], NIVEL["desta"], 30, True, p["ate-30"], {"horario": [h["jantar"]], "experiencia": [e["a-dois"]], "lat": -22.9722, "lng": -43.1881}, [canal(cid("vtch02zap"), "whatsapp", "21988887702", 1, True, "Chamar no WhatsApp"), canal(cid("vtch02tel"), "telefone", "2133334402", 2, False, "Ligar")], "vitrine/loja-fatia.jpg", True, "Rua Exemplar, 220"),
-        loja(cid("vtlojacalc"), "Loja exemplo — Forno da Calçada", "loja/forno-da-calcada", b["copacabana"], [c["pizza"]], NIVEL["funda"], 20, False, p["ate-30"], {"dieta": [d["vegano"]], "eco": [eco["reduz-desperdicio"]], "horario": [h["almoco"]], "lat": -22.9702, "lng": -43.1855}, [canal(cid("vtch03site"), "site", "https://example.com/loja-exemplo/calcada", 1, True, "Abrir o site")], "vitrine/loja-calcada.jpg", True, "Rua Exemplar, 18"),
-        loja(cid("vtlojamarm"), "Loja exemplo — Marmita da Esquina", "loja/marmita-da-esquina", b["tijuca"], [c["marmita"], c["saudavel"]], NIVEL["gratis"], 10, False, p["ate-30"], {"horario": [h["almoco"]], "experiencia": [e["almoco-de-trabalho"]], "lat": -22.9258, "lng": -43.2368}, [canal(cid("vtch04food"), "99food", "https://example.com/pedido/marmita-da-esquina", 1, True, "Pedir pelo 99Food"), canal(cid("vtch04tel"), "telefone", "2133334404", 2, False, "Ligar"), canal(cid("vtch04keeta"), "keeta", "", 3, False, "Keeta", False)], "vitrine/loja-marmita.jpg", True, "Rua Exemplar, 440"),
-        loja(cid("vtlojaacai"), "Loja exemplo — Açaí do Quiosque", "loja/acai-do-quiosque", b["ipanema"], [c["acai-e-doces"]], NIVEL["funda"], 20, False, p["ate-30"], {"horario": [h["tarde"]], "lat": -22.9842, "lng": -43.2051}, [canal(cid("vtch05keeta"), "keeta", "https://example.com/pedido/acai-do-quiosque", 1, True, "Pedir pelo Keeta"), canal(cid("vtch05zap"), "whatsapp", "21988887705", 2, False, "Chamar no WhatsApp")], "vitrine/loja-acai.jpg", False, "Rua Exemplar, 90"),
-        loja(cid("vtlojacafe"), "Loja exemplo — Café da Calçada", "loja/cafe-da-calcada", b["leblon"], [c["padaria"], c["cafeteria"]], NIVEL["gratis"], 10, False, p["30-a-60"], {"horario": [h["cafe"]], "comodidade": [co["retirada"]], "lat": -22.9848, "lng": -43.224}, [canal(cid("vtch06site"), "site", "https://example.com/loja-exemplo/cafe", 1, True, "Abrir o site")], "vitrine/loja-cafe.jpg", True, "Rua Exemplar, 12", "07:00-12:00"),
+        loja(cid("vtlojaforno"), "Loja exemplo — Forno do Largo", "loja/forno-do-largo", b["copacabana"], [c["pizza"], c["brasileira"]], NIVEL["selo"], 40, True, p["30-a-60"], {"ocasiao": [o["dia-de-jogo"]], "experiencia": [e["familia"]], "embalagem": [em["para-presente"]], "eco": [eco["locais"]], "dieta": [d["vegetariano"]], "horario": [h["jantar"], h["almoco"]], "comodidade": [co["retirada"]], "plano": True, "lat": -22.9714, "lng": -43.1872}, [canal(cid("vtch01ifood"), "ifood", "https://example.com/pedido/forno-do-largo", 1, True, "Pedir pelo iFood"), canal(cid("vtch01zap"), "whatsapp", "21988887701", 2, False, "Chamar no WhatsApp"), canal(cid("vtch01site"), "site", "https://example.com/loja-exemplo/forno", 3, False, "Abrir o site")], "vitrine/loja-forno.jpg", True, "Rua Exemplar, 100", busca="Copacabana Pizza Brasileira R$$ (R$30–R$60) Dia de jogo Família Para presente Ingredientes locais Vegetariano Jantar Almoço Retirada no local"),
+        loja(cid("vtlojafatia"), "Loja exemplo — Fatia da Esquina", "loja/fatia-da-esquina", b["copacabana"], [c["pizza"], c["hamburguer"]], NIVEL["desta"], 30, True, p["ate-30"], {"horario": [h["jantar"]], "experiencia": [e["a-dois"]], "lat": -22.9722, "lng": -43.1881}, [canal(cid("vtch02zap"), "whatsapp", "21988887702", 1, True, "Chamar no WhatsApp"), canal(cid("vtch02tel"), "telefone", "2133334402", 2, False, "Ligar")], "vitrine/loja-fatia.jpg", True, "Rua Exemplar, 220", busca="Copacabana Pizza Hambúrguer R$ (até R$30 por pessoa) Jantar A dois"),
+        loja(cid("vtlojacalc"), "Loja exemplo — Forno da Calçada", "loja/forno-da-calcada", b["copacabana"], [c["pizza"]], NIVEL["funda"], 20, False, p["ate-30"], {"dieta": [d["vegano"]], "eco": [eco["reduz-desperdicio"]], "horario": [h["almoco"]], "lat": -22.9702, "lng": -43.1855}, [canal(cid("vtch03site"), "site", "https://example.com/loja-exemplo/calcada", 1, True, "Abrir o site")], "vitrine/loja-calcada.jpg", True, "Rua Exemplar, 18", busca="Copacabana Pizza R$ (até R$30 por pessoa) Vegano Reduz desperdício Almoço"),
+        loja(cid("vtlojamarm"), "Loja exemplo — Marmita da Esquina", "loja/marmita-da-esquina", b["tijuca"], [c["marmita"], c["saudavel"]], NIVEL["gratis"], 10, False, p["ate-30"], {"horario": [h["almoco"]], "experiencia": [e["almoco-de-trabalho"]], "lat": -22.9258, "lng": -43.2368}, [canal(cid("vtch04food"), "99food", "https://example.com/pedido/marmita-da-esquina", 1, True, "Pedir pelo 99Food"), canal(cid("vtch04tel"), "telefone", "2133334404", 2, False, "Ligar"), canal(cid("vtch04keeta"), "keeta", "", 3, False, "Keeta", False)], "vitrine/loja-marmita.jpg", True, "Rua Exemplar, 440", busca="Tijuca Marmita Saudável R$ (até R$30 por pessoa) Almoço Almoço de trabalho"),
+        loja(cid("vtlojaacai"), "Loja exemplo — Açaí do Quiosque", "loja/acai-do-quiosque", b["ipanema"], [c["acai-e-doces"]], NIVEL["funda"], 20, False, p["ate-30"], {"horario": [h["tarde"]], "lat": -22.9842, "lng": -43.2051}, [canal(cid("vtch05keeta"), "keeta", "https://example.com/pedido/acai-do-quiosque", 1, True, "Pedir pelo Keeta"), canal(cid("vtch05zap"), "whatsapp", "21988887705", 2, False, "Chamar no WhatsApp")], "vitrine/loja-acai.jpg", False, "Rua Exemplar, 90", busca="Ipanema Açaí e doces R$ (até R$30 por pessoa) Tarde"),
+        loja(cid("vtlojacafe"), "Loja exemplo — Café da Calçada", "loja/cafe-da-calcada", b["leblon"], [c["padaria"], c["cafeteria"]], NIVEL["gratis"], 10, False, p["30-a-60"], {"horario": [h["cafe"]], "comodidade": [co["retirada"]], "lat": -22.9848, "lng": -43.224}, [canal(cid("vtch06site"), "site", "https://example.com/loja-exemplo/cafe", 1, True, "Abrir o site")], "vitrine/loja-cafe.jpg", True, "Rua Exemplar, 12", "07:00-12:00", busca="Leblon Padaria Cafeteria R$$ (R$30–R$60) Café da manhã Retirada no local"),
     ]
 
 def pergunta(item_id, q, a):
@@ -330,8 +331,13 @@ def workflow():
         {"WorkflowTypeId": "vtflowlojista00000000000", "Name": "Vitrine - papel Lojista no cadastro", "IsEnabled": True, "IsSingleton": False, "LockTimeout": 0, "LockExpiration": 0, "DeleteFinishedWorkflows": True,
          "Activities": [
              {"ActivityId": "vtuser000000000000000000", "Name": "UserCreatedEvent", "X": 0, "Y": 0, "IsStart": True, "Properties": {}},
-             {"ActivityId": "vtrole000000000000000000", "Name": "AssignUserRoleTask", "X": 300, "Y": 0, "IsStart": False, "Properties": {"UserName": {"Expression": "{{ Workflow.Input.User.UserName }}"}, "RoleName": {"Expression": "Lojista"}}}],
-         "Transitions": [{"SourceActivityId": "vtuser000000000000000000", "SourceOutcomeName": "Done", "DestinationActivityId": "vtrole000000000000000000"}]}]
+             {"ActivityId": "vtscript0000000000000000", "Name": "ScriptTask", "X": 280, "Y": 0, "IsStart": False, "Properties": {
+                 "AvailableOutcomes": ["Lojista"],
+                 "Script": {"Expression": "var admin = false; var user = input('User'); if (user && user.RoleNames && user.RoleNames.Contains('Administrator')) { admin = true; } if (!admin) { setOutcome('Lojista'); }"}}},
+             {"ActivityId": "vtrole000000000000000000", "Name": "AssignUserRoleTask", "X": 560, "Y": 0, "IsStart": False, "Properties": {"UserName": {"Expression": "{{ Workflow.Input.User.UserName }}"}, "RoleName": {"Expression": "Lojista"}}}],
+         "Transitions": [
+             {"SourceActivityId": "vtuser000000000000000000", "SourceOutcomeName": "Done", "DestinationActivityId": "vtscript0000000000000000"},
+             {"SourceActivityId": "vtscript0000000000000000", "SourceOutcomeName": "Lojista", "DestinationActivityId": "vtrole000000000000000000"}]}]
 
 def templates():
     mapping = {"Layout": "Layout.liquid", "Content__Pagina": "Content__Pagina.liquid", "Content__Loja": "Content__Loja.liquid",

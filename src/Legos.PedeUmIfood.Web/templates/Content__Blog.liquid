@@ -2,7 +2,7 @@
 {% page_title_add_segment ci.DisplayText, position: "before" %}
 <section class="page wrap">
     <h1>{{ ci.DisplayText }}</h1>
-    <p class="lede">Textos de exemplo. Nada aqui é uma pauta publicada.</p>
+    <p class="lede">Textos de exemplo. Nada aqui é uma pauta publicada. <a href="{{ '~/blog/rss' | href }}">RSS</a></p>
     <div class="cards">
         {% assign posts = Queries.PostsRecentes | query: limit: 20 %}
         {% for post in posts %}

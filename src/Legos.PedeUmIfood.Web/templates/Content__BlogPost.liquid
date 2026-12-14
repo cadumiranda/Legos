@@ -6,6 +6,16 @@
 {% page_title_add_segment ci.DisplayText, position: "before" %}
 {% assign bairro = post.Bairro | taxonomy_terms | first %}
 {% assign cat = post.Categorias | taxonomy_terms | first %}
+{% assign tBairro = post.Bairro.TermContentItemIds.first %}
+{% assign tCat = post.Categorias.TermContentItemIds.first %}
+{% assign tPreco = post.FaixaPreco.TermContentItemIds.first %}
+{% assign tOcasiao = post.DatasFestivas.TermContentItemIds.first %}
+{% assign tExperiencia = post.Experiencias.TermContentItemIds.first %}
+{% assign tEmbalagem = post.Embalagens.TermContentItemIds.first %}
+{% assign tEco = post.Eco.TermContentItemIds.first %}
+{% assign tDieta = post.Dietas.TermContentItemIds.first %}
+{% assign tHorario = post.Horarios.TermContentItemIds.first %}
+{% assign tComodidade = post.Comodidades.TermContentItemIds.first %}
 {% assign todas = Queries.LojasPublicadas | query: limit: 40 %}
 <article class="page wrap post">
     <p class="meta"><a href="{{ '~/' | href }}">Início</a> · <a href="{{ '~/blog' | href }}">Blog</a></p>
@@ -24,8 +34,16 @@
         {% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}
         {% assign ok = loja.Content.Loja.AutorizaCitacao.Value == true %}
         {% if minimo == 0 %}{% unless peso < 20 %}{% assign ok = false %}{% endunless %}{% else %}{% unless peso >= minimo and peso < topo %}{% assign ok = false %}{% endunless %}{% endif %}
-        {% if bairro %}{% unless loja.Content.Loja.Bairro.TermContentItemIds contains bairro.ContentItemId %}{% assign ok = false %}{% endunless %}{% endif %}
-        {% if cat %}{% unless loja.Content.Loja.Categorias.TermContentItemIds contains cat.ContentItemId %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tBairro != blank %}{% unless loja.Content.Loja.Bairro.TermContentItemIds contains tBairro %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tCat != blank %}{% unless loja.Content.Loja.Categorias.TermContentItemIds contains tCat %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tPreco != blank %}{% unless loja.Content.Loja.FaixaPreco.TermContentItemIds contains tPreco %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tOcasiao != blank %}{% unless loja.Content.Loja.DatasFestivas.TermContentItemIds contains tOcasiao %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tExperiencia != blank %}{% unless loja.Content.Loja.Experiencias.TermContentItemIds contains tExperiencia %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tEmbalagem != blank %}{% unless loja.Content.Loja.Embalagens.TermContentItemIds contains tEmbalagem %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tEco != blank %}{% unless loja.Content.Loja.Eco.TermContentItemIds contains tEco %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tDieta != blank %}{% unless loja.Content.Loja.Dietas.TermContentItemIds contains tDieta %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tHorario != blank %}{% unless loja.Content.Loja.Horarios.TermContentItemIds contains tHorario %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tComodidade != blank %}{% unless loja.Content.Loja.Comodidades.TermContentItemIds contains tComodidade %}{% assign ok = false %}{% endunless %}{% endif %}
         {% if ok %}
         <article class="loja-card"><div class="card-body">
             <h3><a href="{{ loja | display_url }}?origem=blog&{{ utmbloco }}">{{ loja.DisplayText }}</a></h3>
@@ -54,8 +72,16 @@
         {% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}
         {% assign ok = loja.Content.Loja.AutorizaCitacao.Value == true %}
         {% if minimo == 0 %}{% unless peso < 20 %}{% assign ok = false %}{% endunless %}{% else %}{% unless peso >= minimo and peso < topo %}{% assign ok = false %}{% endunless %}{% endif %}
-        {% if bairro %}{% unless loja.Content.Loja.Bairro.TermContentItemIds contains bairro.ContentItemId %}{% assign ok = false %}{% endunless %}{% endif %}
-        {% if cat %}{% unless loja.Content.Loja.Categorias.TermContentItemIds contains cat.ContentItemId %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tBairro != blank %}{% unless loja.Content.Loja.Bairro.TermContentItemIds contains tBairro %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tCat != blank %}{% unless loja.Content.Loja.Categorias.TermContentItemIds contains tCat %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tPreco != blank %}{% unless loja.Content.Loja.FaixaPreco.TermContentItemIds contains tPreco %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tOcasiao != blank %}{% unless loja.Content.Loja.DatasFestivas.TermContentItemIds contains tOcasiao %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tExperiencia != blank %}{% unless loja.Content.Loja.Experiencias.TermContentItemIds contains tExperiencia %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tEmbalagem != blank %}{% unless loja.Content.Loja.Embalagens.TermContentItemIds contains tEmbalagem %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tEco != blank %}{% unless loja.Content.Loja.Eco.TermContentItemIds contains tEco %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tDieta != blank %}{% unless loja.Content.Loja.Dietas.TermContentItemIds contains tDieta %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tHorario != blank %}{% unless loja.Content.Loja.Horarios.TermContentItemIds contains tHorario %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if tComodidade != blank %}{% unless loja.Content.Loja.Comodidades.TermContentItemIds contains tComodidade %}{% assign ok = false %}{% endunless %}{% endif %}
         {% if ok %}<a class="chip" href="{{ loja | display_url }}?origem=blog&{{ utmbloco }}">{{ loja.DisplayText }}</a>{% endif %}
     {% endfor %}
     {% endfor %}

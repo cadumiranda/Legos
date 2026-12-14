@@ -89,7 +89,7 @@
               "IncludeFullTextTemplate": true,
               "IncludeBodyAspect": true,
               "IncludeDisplayText": true,
-              "FullTextTemplate": "{{ ContentItem.DisplayText }} {{ ContentItem.Content.MarkdownBodyPart.Markdown }} {{ ContentItem.Content.Loja.Endereco.Text }}"
+              "FullTextTemplate": "{{ ContentItem.DisplayText }} {{ ContentItem.Content.MarkdownBodyPart.Markdown }} {{ ContentItem.Content.Loja.Endereco.Text }} {{ ContentItem.Content.Loja.TextoBusca.Text }}"
             }
           },
           "ContentTypePartDefinitionRecords": [
@@ -1245,6 +1245,20 @@
                   "Position": "22"
                 }
               }
+            },
+            {
+              "FieldName": "TextField",
+              "Name": "TextoBusca",
+              "Settings": {
+                "ContentPartFieldSettings": {
+                  "DisplayName": "Texto de busca (automático)",
+                  "Position": "23"
+                },
+                "TextFieldSettings": {
+                  "Hint": "Preenchido na publicação com bairro, categorias e demais taxonomias.",
+                  "Required": false
+                }
+              }
             }
           ]
         },
@@ -2271,9 +2285,24 @@
               "Properties": {}
             },
             {
+              "ActivityId": "vtscript0000000000000000",
+              "Name": "ScriptTask",
+              "X": 280,
+              "Y": 0,
+              "IsStart": false,
+              "Properties": {
+                "AvailableOutcomes": [
+                  "Lojista"
+                ],
+                "Script": {
+                  "Expression": "var admin = false; var user = input('User'); if (user && user.RoleNames && user.RoleNames.Contains('Administrator')) { admin = true; } if (!admin) { setOutcome('Lojista'); }"
+                }
+              }
+            },
+            {
               "ActivityId": "vtrole000000000000000000",
               "Name": "AssignUserRoleTask",
-              "X": 300,
+              "X": 560,
               "Y": 0,
               "IsStart": false,
               "Properties": {
@@ -2290,6 +2319,11 @@
             {
               "SourceActivityId": "vtuser000000000000000000",
               "SourceOutcomeName": "Done",
+              "DestinationActivityId": "vtscript0000000000000000"
+            },
+            {
+              "SourceActivityId": "vtscript0000000000000000",
+              "SourceOutcomeName": "Lojista",
               "DestinationActivityId": "vtrole000000000000000000"
             }
           ]

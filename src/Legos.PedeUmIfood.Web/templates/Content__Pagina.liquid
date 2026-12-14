@@ -49,7 +49,7 @@
 {% elsif ci.ContentItemId == "__BUSCA__" %}
 <section class="page wrap">
     <h1>Buscar lojas</h1>
-    <form class="busca" method="get" action="{{ '~/busca' | href }}"><input type="search" name="q" value="{{ Request.Query.q.first }}" placeholder="Nome ou descrição" aria-label="Busca"><button type="submit">Buscar</button></form>
+    <form class="busca" method="get" action="{{ '~/busca' | href }}"><input type="search" name="q" value="{{ Request.Query.q.first }}" placeholder="Nome ou descrição" aria-label="Busca"><label class="chip"><input type="checkbox" name="aberto" value="1"{% if Request.Query.aberto.first == "1" %} checked{% endif %}> Aberto agora</label><button type="submit">Buscar</button></form>
     <div class="filtros">
         {% assign grupos = "bairro|Bairro|__TAX_BAIRRO__,categoria|Categoria|__TAX_CATEGORIA__,preco|Faixa de preço|__TAX_PRECO__,ocasiao|Ocasiões|__TAX_OCASIAO__,experiencia|Experiências|__TAX_EXPERIENCIA__,embalagem|Embalagens|__TAX_EMBALAGEM__,eco|Eco friendly|__TAX_ECO__,dieta|Dietas|__TAX_DIETA__,horario|Horários|__TAX_HORARIO__,comodidade|Comodidades|__TAX_COMODIDADE__" | split: "," %}
         {% for g in grupos %}
@@ -57,16 +57,24 @@
             {% assign tax = Content.ContentItemId[bits[2]] %}
             <details class="filtro"><summary>{{ bits[1] }}</summary><div class="chips">
                 {% for termo in tax.Content.TaxonomyPart.Terms %}
-                <a class="chip" href="?q={{ Request.Query.q.first | url_encode }}&{{ bits[0] }}={{ termo.ContentItemId }}">{{ termo.DisplayText }}</a>
+                <a class="chip" href="?q={{ Request.Query.q.first | url_encode }}&{{ bits[0] }}={{ termo.ContentItemId }}{% if Request.Query.aberto.first == "1" %}&aberto=1{% endif %}">{{ termo.DisplayText }}</a>
                 {% endfor %}
             </div></details>
         {% endfor %}
     </div>
     {% assign q = Request.Query.q.first %}
     {% if q != blank %}{% assign base = Queries.BuscaLojas | query: q: q %}{% else %}{% assign base = Queries.LojasPublicadas | query: limit: 60 %}{% endif %}
+    {% assign agora = "now" | local | date: "%H:%M" %}
+    {% assign dia = "now" | local | date: "%A" | downcase %}
     <div class="cards">
+    {% assign faixas = "40,30,20,0" | split: "," %}
+    {% for faixa in faixas %}
+    {% assign minimo = faixa | plus: 0 %}
+    {% assign topo = minimo | plus: 10 %}
     {% for loja in base %}
-        {% assign ok = true %}
+        {% assign peso = loja.Content.Loja.PesoNivel.Value | plus: 0 %}
+        {% assign ok = false %}
+        {% if minimo == 0 %}{% if peso < 20 %}{% assign ok = true %}{% endif %}{% elsif peso >= minimo and peso < topo %}{% assign ok = true %}{% endif %}
         {% if Request.Query.bairro.first != blank %}{% unless loja.Content.Loja.Bairro.TermContentItemIds contains Request.Query.bairro.first %}{% assign ok = false %}{% endunless %}{% endif %}
         {% if Request.Query.categoria.first != blank %}{% unless loja.Content.Loja.Categorias.TermContentItemIds contains Request.Query.categoria.first %}{% assign ok = false %}{% endunless %}{% endif %}
         {% if Request.Query.preco.first != blank %}{% unless loja.Content.Loja.FaixaPreco.TermContentItemIds contains Request.Query.preco.first %}{% assign ok = false %}{% endunless %}{% endif %}
@@ -77,7 +85,27 @@
         {% if Request.Query.dieta.first != blank %}{% unless loja.Content.Loja.Dietas.TermContentItemIds contains Request.Query.dieta.first %}{% assign ok = false %}{% endunless %}{% endif %}
         {% if Request.Query.horario.first != blank %}{% unless loja.Content.Loja.Horarios.TermContentItemIds contains Request.Query.horario.first %}{% assign ok = false %}{% endunless %}{% endif %}
         {% if Request.Query.comodidade.first != blank %}{% unless loja.Content.Loja.Comodidades.TermContentItemIds contains Request.Query.comodidade.first %}{% assign ok = false %}{% endunless %}{% endif %}
+        {% if Request.Query.aberto.first == "1" %}
+            {% assign texto = "" %}
+            {% if dia contains "seg" or dia contains "mon" %}{% assign texto = loja.Content.Horario.Segunda.Text %}
+            {% elsif dia contains "ter" or dia contains "tue" %}{% assign texto = loja.Content.Horario.Terca.Text %}
+            {% elsif dia contains "qua" or dia contains "wed" %}{% assign texto = loja.Content.Horario.Quarta.Text %}
+            {% elsif dia contains "qui" or dia contains "thu" %}{% assign texto = loja.Content.Horario.Quinta.Text %}
+            {% elsif dia contains "sex" or dia contains "fri" %}{% assign texto = loja.Content.Horario.Sexta.Text %}
+            {% elsif dia contains "sáb" or dia contains "sab" or dia contains "sat" %}{% assign texto = loja.Content.Horario.Sabado.Text %}
+            {% elsif dia contains "dom" or dia contains "sun" %}{% assign texto = loja.Content.Horario.Domingo.Text %}{% endif %}
+            {% assign pedaco = texto | split: "," | first %}
+            {% assign abre = pedaco | split: "-" | first | strip %}
+            {% assign fecha = pedaco | split: "-" | last | strip %}
+            {% assign abertoOk = false %}
+            {% if texto != blank and abre != fecha %}
+                {% if abre <= fecha %}{% if abre <= agora and agora <= fecha %}{% assign abertoOk = true %}{% endif %}
+                {% elsif agora >= abre or agora <= fecha %}{% assign abertoOk = true %}{% endif %}
+            {% endif %}
+            {% unless abertoOk %}{% assign ok = false %}{% endunless %}
+        {% endif %}
         {% if ok %}{{ loja | shape_build_display: "Summary" | shape_render }}{% endif %}
+    {% endfor %}
     {% endfor %}
     </div>
 </section>
